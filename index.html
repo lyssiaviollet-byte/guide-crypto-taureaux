@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Guide Crypto — Les Taureaux du Panthéon (10 ans)</title>
+  <link id="site-favicon" rel="icon" href="./logo-taureaux-10ans.webp" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4fb;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-2: #ede9f8;
+      --ink: #12152e;
+      --ink-soft: #484d73;
+      --ink-faint: #7c81a6;
+      --line: rgba(99, 89, 176, 0.22);
+      --accent: #5b4ce6;
+      --accent-bright: #7364ff;
+      --accent-soft: rgba(91, 76, 230, 0.12);
+      --money: #0d8a62;
+      --money-soft: rgba(13, 138, 98, 0.12);
+      --gold: #a67822;
+      --gold-bright: #c99a3e;
+      --gold-soft: rgba(201, 154, 62, 0.14);
+      --danger: #cc3b33;
+      --danger-soft: rgba(204, 59, 51, 0.12);
+      --grid-line: rgba(91, 76, 230, 0.07);
+      --glow-top: rgba(124, 108, 255, 0.16);
+    }
+
+    html.dark {
+      --bg: #0b0917;
+      --surface: rgba(20, 17, 42, 0.78);
+      --surface-solid: #14112a;
+      --surface-2: #1d183b;
+      --ink: #f4f2fc;
+      --ink-soft: #b6b1d4;
+      --ink-faint: #7c76a3;
+      --line: rgba(142, 125, 255, 0.22);
+      --accent: #9b8cff;
+      --accent-bright: #b1a4ff;
+      --accent-soft: rgba(155, 140, 255, 0.16);
+      --money: #34d399;
+      --money-soft: rgba(52, 211, 153, 0.14);
+      --gold: #e6be6a;
+      --gold-bright: #e6be6a;
+      --gold-soft: rgba(230, 190, 106, 0.15);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.15);
+      --grid-line: rgba(146, 130, 255, 0.08);
+      --glow-top: rgba(114, 92, 255, 0.26);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      scroll-behavior: smooth;
+    }
+
+    /* Cosmic Indigo-Violet Grid Studio Canvas */
+    .studio-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 48% at 50% 0%, var(--glow-top), transparent 72%),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    .font-display-ed { font-family: 'Cinzel', Georgia, serif; }
+    .font-serif-ed { font-family: 'Lora', Georgia, serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    .bg-bg { background-color: var(--bg); }
+    .bg-surface { background-color: var(--surface); backdrop-filter: blur(12px); }
+    .bg-surface-solid { background-color: var(--surface-solid); }
+    .bg-surface-2 { background-color: var(--surface-2); }
+    .text-ink { color: var(--ink); }
+    .text-ink-soft { color: var(--ink-soft); }
+    .text-ink-faint { color: var(--ink-faint); }
+    .border-line { border-color: var(--line); }
+    .border-studio-line { border-color: var(--line); }
+    .bg-accent { background-color: var(--accent); }
+    .text-accent { color: var(--accent); }
+    .bg-accent-soft { background-color: var(--accent-soft); }
+    .border-accent { border-color: var(--accent); }
+    .bg-money { background-color: var(--money); }
+    .text-money { color: var(--money); }
+    .bg-money-soft { background-color: var(--money-soft); }
+    .text-gold { color: var(--gold); }
+    .bg-gold-soft { background-color: var(--gold-soft); }
+    .border-gold { border-color: var(--gold-bright); }
+    .bg-danger { background-color: var(--danger); }
+    .text-danger { color: var(--danger); }
+    .bg-danger-soft { background-color: var(--danger-soft); }
+
+    .studio-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 34px -14px rgba(10, 8, 28, 0.45);
+    }
+
+    .studio-hero {
+      position: relative;
+      background: linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px -20px rgba(72, 56, 190, 0.28);
+    }
+
+    .studio-btn-primary {
+      background: linear-gradient(135deg, #6d5dfc 0%, #8c7bff 100%);
+      box-shadow: 0 8px 24px -6px rgba(120, 102, 255, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .studio-btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .studio-takeaway {
+      background: linear-gradient(135deg, #171336 0%, #221b4d 100%);
+      border-left: 4px solid var(--gold-bright);
+      border-top: 1px solid rgba(155, 140, 255, 0.25);
+      border-right: 1px solid rgba(155, 140, 255, 0.25);
+      border-bottom: 1px solid rgba(155, 140, 255, 0.25);
+    }
+
+    .studio-rule {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+      margin: 1rem 0;
+    }
+
+    /* Clickable Glossary Terms (First Occurrence Only) */
+    .glossary-term-link {
+      color: var(--accent-bright);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 0 2px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .glossary-term-link:hover {
+      background-color: var(--accent-soft);
+      color: var(--gold-bright);
+    }
+
+    /* Continuous Live Ticker Strip */
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .rwa-ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 42s linear infinite;
+    }
+    .rwa-ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--line);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(142, 125, 255, 0.6);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.35s ease; }
+
+    .flip-inner { transition: transform 0.5s; transform-style: preserve-3d; }
+    .flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip-back { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- STUDIO GRID CANVAS -->
+  <div class="studio-canvas" aria-hidden="true"></div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="studio-toast" class="fixed bottom-16 right-5 z-50 hidden items-center gap-2 rounded-2xl border border-[#8e7dff]/50 bg-surface-solid px-4 py-3 text-xs font-bold text-ink shadow-2xl">
+    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+    <span id="studio-toast-msg">Lien copié !</span>
+  </div>
+
+  <!-- CMD+K QUICK SEARCH MODAL -->
+  <div id="cmdk-backdrop" onclick="closeCmdK()" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 p-4">
+    <div onclick="event.stopPropagation()" role="dialog" aria-modal="true" class="w-full max-w-xl overflow-hidden rounded-3xl border border-[#8e7dff]/45 bg-surface-solid shadow-2xl">
+      <div class="flex items-center gap-3 border-b border-line px-4 py-3.5">
+        <span class="text-base text-accent">🔍</span>
+        <input id="cmdk-input" type="text" oninput="renderCmdKResults(this.value)" placeholder="Rechercher un terme, un chapitre ou un simulateur…" class="w-full bg-transparent text-sm font-medium text-ink outline-none" />
+        <button onclick="closeCmdK()" class="rounded-lg border border-line bg-surface-2 px-2 py-0.5 text-[11px] font-bold text-ink-soft hover:text-ink">ESC</button>
+      </div>
+      <div id="cmdk-results" class="max-h-80 overflow-y-auto divide-y divide-line p-2"></div>
+    </div>
+  </div>
+
+  <!-- INSTANT GLOSSARY TERM DEFINITION POPOVER MODAL -->
+  <div id="term-modal-backdrop" onclick="closeTermPopover()" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" role="dialog" aria-modal="true" class="w-full max-w-md rounded-3xl border border-[#8e7dff]/45 bg-surface-solid p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <span id="tm-cat" class="inline-block rounded-full border border-gold/40 bg-gold-soft px-2.5 py-0.5 text-[11px] font-bold text-gold">Catégorie</span>
+          <h3 id="tm-title" class="text-xl font-extrabold text-ink">Terme</h3>
+        </div>
+        <button onclick="closeTermPopover()" class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-surface-2 text-xs font-bold text-ink-soft hover:text-ink">✕</button>
+      </div>
+      <p id="tm-def" class="font-serif-ed text-sm leading-relaxed text-ink"></p>
+      <div class="rounded-2xl border border-line bg-surface-2 p-3.5 text-xs leading-relaxed text-ink-soft">
+        <strong id="tm-ex-lbl" class="text-gold">Exemple :</strong> <span id="tm-ex"></span>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button onclick="openTermInGlossary()" id="tm-goto-btn" class="rounded-full bg-accent px-4 py-2 text-xs font-bold text-white hover:opacity-90">Voir dans le Lexique →</button>
+        <button onclick="closeTermPopover()" id="tm-close-btn" class="rounded-full border border-line bg-surface-2 px-4 py-2 text-xs font-semibold text-ink-soft hover:text-ink">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 border-b border-studio-line bg-bg/85 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4">
+      <!-- LOGO + BRAND -->
+      <button onclick="switchView('guide')" class="flex min-w-0 items-center gap-2.5 text-left shrink-0 group">
+        <span class="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-[#8e7dff]/50 bg-white shadow-sm transition group-hover:scale-105">
+          <img data-taureaux-logo src="./logo-taureaux-10ans.webp" alt="Logo Les Taureaux du Panthéon — 10 ans" onerror="handleLogoError(this)" class="h-full w-full object-contain p-0.5" />
+          <span class="logo-fallback hidden font-display-ed text-[11px] font-extrabold text-[#141b3d]">TP·10</span>
+        </span>
+        <div class="leading-tight truncate">
+          <div id="brand-title" class="text-xs sm:text-sm font-extrabold tracking-tight text-ink truncate">Le Guide Crypto</div>
+          <div id="brand-sub" class="text-[11px] font-medium text-gold truncate">Les Taureaux du Panthéon · 10 ans</div>
+        </div>
+      </button>
+
+      <!-- MAIN 5-VIEW NAVIGATION (DESKTOP) -->
+      <nav class="hidden items-center gap-1 rounded-full border border-studio-line bg-surface p-1 md:flex shrink-0">
+        <button onclick="switchView('guide')" id="vtab-guide" class="rounded-full bg-accent px-3 py-1.5 text-xs font-bold text-white transition whitespace-nowrap">Guide</button>
+        <button onclick="switchView('markets')" id="vtab-markets" class="rounded-full px-3 py-1.5 text-xs font-bold text-ink-soft hover:text-ink transition whitespace-nowrap">Marchés</button>
+        <button onclick="switchView('news')" id="vtab-news" class="rounded-full px-3 py-1.5 text-xs font-bold text-ink-soft hover:text-ink transition whitespace-nowrap">News</button>
+        <button onclick="switchView('glossary')" id="vtab-glossary" class="rounded-full px-3 py-1.5 text-xs font-bold text-ink-soft hover:text-ink transition whitespace-nowrap">Lexique</button>
+        <button onclick="switchView('workshop1')" id="vtab-workshop1" class="rounded-full px-3 py-1.5 text-xs font-bold text-ink-soft hover:text-ink transition whitespace-nowrap">Atelier #1</button>
+      </nav>
+
+      <!-- RIGHT CONTROLS (SEARCH + PROGRESS + FR/EN + THEME) -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="openCmdK()" class="inline-flex items-center gap-1.5 rounded-full border border-studio-line bg-surface px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-ink-soft hover:border-accent hover:text-ink transition" title="Recherche rapide (Cmd+K)">
+          <span>🔍</span>
+          <span class="hidden lg:inline" id="cmdk-btn-lbl">Rechercher</span>
+          <kbd class="hidden sm:inline rounded bg-surface-2 px-1.5 py-0.5 font-mono-code text-[10px] font-bold text-ink-faint">⌘K</kbd>
+        </button>
+
+        <div class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold-soft px-2.5 py-1 text-[11px] font-extrabold text-gold" title="Progression enregistrée">
+          <span id="progress-pill-txt">0 %</span>
+        </div>
+
+        <div class="flex rounded-full border border-studio-line bg-surface p-0.5">
+          <button onclick="setLang('fr')" id="btn-fr" class="rounded-full bg-accent px-2.5 py-1 text-xs font-bold text-white">FR</button>
+          <button onclick="setLang('en')" id="btn-en" class="rounded-full px-2.5 py-1 text-xs font-bold text-ink-soft">EN</button>
+        </div>
+        <button onclick="toggleTheme()" id="theme-btn" class="grid h-9 w-9 place-items-center rounded-full border border-studio-line bg-surface text-sm text-ink hover:border-accent transition" title="Thème">☀️</button>
+      </div>
+    </div>
+
+    <!-- MOBILE VIEW SWITCHER -->
+    <div class="flex items-center gap-1 overflow-x-auto no-scrollbar border-t border-studio-line bg-bg/95 px-3 py-1.5 md:hidden">
+      <button onclick="switchView('guide')" id="mvtab-guide" class="shrink-0 rounded-full bg-accent px-3 py-1 text-[11px] font-bold text-white">Guide</button>
+      <button onclick="switchView('markets')" id="mvtab-markets" class="shrink-0 rounded-full px-3 py-1 text-[11px] font-bold text-ink-soft">Marchés</button>
+      <button onclick="switchView('news')" id="mvtab-news" class="shrink-0 rounded-full px-3 py-1 text-[11px] font-bold text-ink-soft">News</button>
+      <button onclick="switchView('glossary')" id="mvtab-glossary" class="shrink-0 rounded-full px-3 py-1 text-[11px] font-bold text-ink-soft">Lexique</button>
+      <button onclick="switchView('workshop1')" id="mvtab-workshop1" class="shrink-0 rounded-full px-3 py-1 text-[11px] font-bold text-ink-soft">Atelier #1</button>
+    </div>
+
+    <!-- CHAPTER SUB-NAV -->
+    <div id="subnav-bar" class="border-t border-studio-line bg-bg/70">
+      <div id="top-nav" class="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto no-scrollbar px-4 py-1.5"></div>
+    </div>
+
+    <!-- SCROLL PROGRESS BAR -->
+    <div class="h-0.5 w-full bg-line">
+      <div id="scroll-bar" class="h-full w-0 bg-gradient-to-r from-[#8c7bff] to-[#e6be6a] transition-all duration-150"></div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: LE GUIDE CRYPTO (FONDAMENTAUX + WALLET SIM + QUIZ)            -->
+  <!-- ===================================================================== -->
+  <main id="view-guide" class="w-full flex-1 mx-auto max-w-3xl px-4 sm:px-6 pb-16 pt-8">
+
+    <!-- HERO SECTION -->
+    <section class="studio-hero rounded-3xl px-6 py-11 text-center sm:px-12 sm:py-14">
+      <div class="mx-auto mb-5 flex flex-col items-center">
+        <div class="relative grid h-24 w-24 place-items-center overflow-hidden rounded-full border-2 border-[#c99a3e] bg-white p-1.5 shadow-lg">
+          <img data-taureaux-logo src="./logo-taureaux-10ans.webp" alt="Emblème officiel Les Taureaux du Panthéon — 10 ans (2017–2027)" onerror="handleLogoError(this)" class="h-full w-full object-contain" />
+          <span class="logo-fallback hidden font-display-ed text-base font-extrabold text-[#141b3d]">TP·10</span>
+        </div>
+        <span class="mt-3 font-display-ed text-[11px] font-bold uppercase tracking-[0.22em] text-gold">Les Taureaux du Panthéon · 2017 — 2027</span>
+      </div>
+
+      <p id="g-eyebrow" class="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-studio-line bg-surface-2 px-4 py-1 text-xs font-medium text-ink-soft">
+        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+        <span>Édition 2026 · Pôle Crypto & Fintech · Guide interactif</span>
+      </p>
+
+      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
+        <span id="g-t1">Comprendre la crypto </span>
+        <span id="g-t2" class="font-serif-ed italic font-normal text-accent block sm:inline">simplement et pas à pas.</span>
+      </h1>
+
+      <p id="g-lead" class="mx-auto mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-ink-soft">
+        Un parcours clair et progressif conçu pour maîtriser les fondamentaux : cryptomonnaie vs euro scriptural, fonctionnement d'une blockchain, sécurité de votre premier wallet, quiz de validation et ateliers pratiques.
+      </p>
+
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="#g-chap1" id="g-cta" class="studio-btn-primary rounded-full px-6 py-3 text-sm font-bold text-white">Lire le chapitre 1 ↓</a>
+        <a href="#g-recap-quiz" id="g-cta-quiz" class="rounded-full border border-studio-line bg-surface-2 px-5 py-3 text-sm font-semibold text-ink hover:border-accent transition">Quiz du guide</a>
+        <button onclick="switchView('workshop1')" id="g-cta-w1" class="rounded-full border border-gold/50 bg-gold-soft px-5 py-3 text-sm font-semibold text-gold hover:opacity-90 transition">Atelier #1 · Stablecoins →</button>
+      </div>
+
+      <dl class="mx-auto mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-studio-line pt-6">
+        <div><dd class="text-2xl sm:text-3xl font-extrabold text-ink">2</dd><dt id="g-stat-1" class="text-xs text-ink-faint">chapitres fondamentaux</dt></div>
+        <div><dd class="text-2xl sm:text-3xl font-extrabold text-gold">3</dd><dt id="g-stat-2" class="text-xs text-ink-faint">simulateurs</dt></div>
+        <div><dd class="text-2xl sm:text-3xl font-extrabold text-accent">30</dd><dt id="g-stat-3" class="text-xs text-ink-faint">définitions au clic</dt></div>
+      </dl>
+    </section>
+
+    <hr class="studio-rule" />
+
+    <!-- GUIDE CHAPTER 1: QU'EST-CE QU'UNE CRYPTOMONNAIE ? -->
+    <section id="g-chap1" class="py-10 sm:py-12 space-y-6">
+      <div>
+        <div class="mb-2 flex items-center gap-2.5 text-xs font-bold uppercase tracking-widest text-gold">
+          <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-gold bg-gold-soft text-ink">1</span>
+          <span id="gc1-kicker">Chapitre 1 · Définition & mécanisme</span>
+        </div>
+        <h2 id="gc1-title" class="text-2xl sm:text-3xl font-extrabold text-ink">1. Qu'est-ce qu'une cryptomonnaie ?</h2>
+        <p id="gc1-intro" class="font-serif-ed mt-4 border-l-4 border-[#c99a3e] pl-4 text-base sm:text-lg italic text-ink-soft"></p>
+      </div>
+
+      <div id="gc1-prose-top" class="space-y-4 text-[1.03rem] sm:text-[1.05rem] leading-relaxed text-ink"></div>
+
+      <!-- INTERACTIVE SCHEMA 1: EURO SCRIPTURAL VS CRYPTOMONNAIE -->
+      <div class="studio-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="g-sim1-title" class="font-bold text-ink">⚖️ Schéma comparatif : Euro scriptural vs Cryptomonnaie</h3>
+          <span id="g-sim1-badge" class="rounded-full border border-gold/40 bg-gold-soft px-3 py-1 text-xs font-bold text-gold">Schéma interactif</span>
+        </div>
+        <p id="g-sim1-hint" class="text-sm text-ink-soft"></p>
+
+        <div class="flex flex-wrap items-center gap-2 rounded-2xl bg-surface-2 p-3">
+          <button onclick="runLedgerSchema('bank')" id="gs1-btn-bank" class="rounded-full bg-surface-solid border border-line px-4 py-2 text-xs font-bold text-ink hover:border-accent">① Payer 20 € par carte (Euro scriptural)</button>
+          <button onclick="runLedgerSchema('crypto')" id="gs1-btn-crypto" class="rounded-full bg-accent px-4 py-2 text-xs font-bold text-white hover:opacity-90">② Envoyer 20 € en crypto (Blockchain)</button>
+          <button onclick="resetLedgerSchema()" id="gs1-btn-rst" class="sm:ml-auto rounded-full border border-line bg-surface-solid px-3.5 py-2 text-xs font-semibold text-ink-soft hover:text-ink">Réinitialiser</button>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <!-- LEFT: CENTRALIZED BANK -->
+          <div id="gs1-card-bank" class="min-w-0 rounded-2xl border border-line bg-surface-2 p-4 space-y-3 transition">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span id="gs1-bank-lbl" class="text-xs font-extrabold uppercase tracking-wider text-ink-soft">Euro scriptural (Banque)</span>
+              <span id="gs1-bank-tag" class="rounded-full bg-surface-solid px-2.5 py-0.5 text-[11px] font-bold text-ink-soft">1 registre unique</span>
+            </div>
+            <div class="rounded-xl border border-line bg-surface-solid p-3 space-y-1.5 text-xs">
+              <div class="font-bold text-ink" id="gs1-bank-book">Livre comptable de votre banque</div>
+              <div class="flex justify-between text-ink-soft"><span id="gs1-b-you-lbl">Votre compte :</span><strong id="gs1-b-you" class="text-ink">100 €</strong></div>
+              <div class="flex justify-between text-ink-soft"><span id="gs1-b-mer-lbl">Commerçant :</span><strong id="gs1-b-mer" class="text-ink">500 €</strong></div>
+            </div>
+            <p id="gs1-bank-note" class="text-xs leading-relaxed text-ink-soft"></p>
+          </div>
+
+          <!-- RIGHT: DISTRIBUTED BLOCKCHAIN -->
+          <div id="gs1-card-crypto" class="min-w-0 rounded-2xl border border-line bg-accent-soft p-4 space-y-3 transition">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span id="gs1-cry-lbl" class="text-xs font-extrabold uppercase tracking-wider text-accent">Cryptomonnaie (Blockchain)</span>
+              <span id="gs1-cry-tag" class="rounded-full bg-surface-solid px-2.5 py-0.5 text-[11px] font-bold text-accent">Registre répliqué</span>
+            </div>
+            <div id="gs1-nodes" class="grid grid-cols-2 gap-1.5 text-[11px]"></div>
+            <p id="gs1-cry-note" class="text-xs leading-relaxed text-ink-soft"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="gc1-prose-bottom" class="space-y-4 text-[1.03rem] sm:text-[1.05rem] leading-relaxed text-ink"></div>
+      <div id="gc1-cards" class="grid gap-3.5 sm:grid-cols-3"></div>
+
+      <!-- MINI QUIZ CHAPTER 1 -->
+      <div class="studio-card rounded-3xl p-5 sm:p-6 space-y-4" id="mini-quiz-c1"></div>
+
+      <div id="gc1-takeaway" class="studio-takeaway rounded-2xl p-5 text-[#f4f2fc] text-sm leading-relaxed"></div>
+    </section>
+
+    <hr class="studio-rule" />
+
+    <!-- GUIDE CHAPTER 2: BLOCKCHAIN, WALLET & FRAIS DE RÉSEAU -->
+    <section id="g-chap2" class="py-10 sm:py-12 space-y-6">
+      <div>
+        <div class="mb-2 flex items-center gap-2.5 text-xs font-bold uppercase tracking-widest text-gold">
+          <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-gold bg-gold-soft text-ink">2</span>
+          <span id="gc2-kicker">Chapitre 2 · Architecture & Sécurité</span>
+        </div>
+        <h2 id="gc2-title" class="text-2xl sm:text-3xl font-extrabold text-ink">2. Comment fonctionne une blockchain et un wallet ?</h2>
+        <p id="gc2-intro" class="font-serif-ed mt-4 border-l-4 border-[#c99a3e] pl-4 text-base sm:text-lg italic text-ink-soft"></p>
+      </div>
+
+      <div id="gc2-prose" class="space-y-4 text-[1.03rem] sm:text-[1.05rem] leading-relaxed text-ink"></div>
+
+      <!-- INTERACTIVE SCHEMA 2: CYCLE DE VIE D'UNE TRANSACTION (3 ÉTAPES) -->
+      <div class="studio-card rounded-3xl p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="g-sim2-title" class="font-bold text-ink">⛓️ Cycle d'une transaction sur la blockchain</h3>
+          <div class="flex gap-1.5">
+            <button onclick="setTxStep(0)" id="txs-0" class="rounded-full bg-accent px-3 py-1 text-xs font-bold text-white">1. Signature</button>
+            <button onclick="setTxStep(1)" id="txs-1" class="rounded-full border border-line bg-surface-2 px-3 py-1 text-xs font-bold text-ink-soft">2. Validation</button>
+            <button onclick="setTxStep(2)" id="txs-2" class="rounded-full border border-line bg-surface-2 px-3 py-1 text-xs font-bold text-ink-soft">3. Bloc gravé</button>
+          </div>
+        </div>
+        <div id="txs-body" class="rounded-2xl border border-line bg-surface-2 p-4 text-sm leading-relaxed text-ink"></div>
+      </div>
+
+      <div id="gc2-cards" class="grid gap-3.5 sm:grid-cols-3"></div>
+
+      <!-- SIMULATOR: MON 1ER WALLET & FRAIS DE RÉSEAU (GAS) -->
+      <div id="g-wallet-sim" class="studio-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="gw-title" class="font-bold text-ink">👛 Simulateur : Mon 1er Wallet & Frais de réseau (Gas)</h3>
+          <span id="gw-badge" class="rounded-full border border-gold/40 bg-gold-soft px-3 py-1 text-xs font-bold text-gold">Interactif</span>
+        </div>
+        <p id="gw-hint" class="text-sm text-ink-soft"></p>
+
+        <!-- Key security toggle -->
+        <div class="rounded-2xl border border-line bg-surface-2 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="gw-keys-kicker" class="text-xs font-extrabold uppercase tracking-wider text-accent">Anatomie d'un portefeuille Web3</span>
+            <div class="flex rounded-full border border-line bg-surface-solid p-0.5">
+              <button onclick="setWalletKeyView('public')" id="gw-key-pub-btn" class="rounded-full bg-accent px-3 py-1 text-xs font-bold text-white">Clé publique (IBAN)</button>
+              <button onclick="setWalletKeyView('private')" id="gw-key-priv-btn" class="rounded-full px-3 py-1 text-xs font-bold text-ink-soft">Clé privée / Seed</button>
+            </div>
+          </div>
+          <div id="gw-key-panel" class="rounded-xl border border-line bg-surface-solid p-3.5 text-xs leading-relaxed text-ink"></div>
+        </div>
+
+        <!-- Amount slider -->
+        <div class="space-y-2.5">
+          <div class="flex justify-between text-sm font-semibold">
+            <span id="gw-amt-lbl">Montant à transférer à l'étranger</span>
+            <span id="gw-amt-val" class="font-extrabold text-money">250 €</span>
+          </div>
+          <input type="range" min="20" max="2000" step="20" value="250" oninput="updateWalletGasSim(this.value)" />
+        </div>
+
+        <div id="gw-networks-grid" class="grid gap-3 sm:grid-cols-2"></div>
+      </div>
+
+      <!-- MINI QUIZ CHAPTER 2 -->
+      <div class="studio-card rounded-3xl p-5 sm:p-6 space-y-4" id="mini-quiz-c2"></div>
+
+      <div id="gc2-takeaway" class="studio-takeaway rounded-2xl p-5 text-[#f4f2fc] text-sm leading-relaxed"></div>
+    </section>
+
+    <hr class="studio-rule" />
+
+    <!-- GUIDE RECAP QUIZ + COMPLETION CERTIFICATE -->
+    <section id="g-recap-quiz" class="py-10 sm:py-12 space-y-6">
+      <div>
+        <div class="mb-2 flex items-center gap-2.5 text-xs font-bold uppercase tracking-widest text-gold">
+          <span>★</span>
+          <span id="gqz-kicker">Bilan du Guide</span>
+        </div>
+        <h2 id="gqz-title" class="text-2xl sm:text-3xl font-extrabold text-ink">Quiz récapitulatif : maîtrisez-vous les bases ?</h2>
+        <p id="gqz-sub" class="mt-2 text-base text-ink-soft"></p>
+      </div>
+
+      <div id="guide-quiz-card" class="studio-card rounded-3xl p-6 sm:p-8"></div>
+
+      <!-- DYNAMIC COMPLETION CERTIFICATE -->
+      <div id="guide-cert-box" class="studio-hero rounded-3xl p-6 sm:p-8 space-y-4"></div>
+    </section>
+
+    <hr class="studio-rule" />
+
+    <!-- CTA TO WORKSHOP #1 -->
+    <section id="g-next-workshop" class="studio-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1.5">
+        <span class="inline-block rounded-full border border-gold/40 bg-gold-soft px-3 py-0.5 text-[11px] font-bold text-gold" id="gnw-badge">Étape suivante · Pratique</span>
+        <h3 class="text-xl font-extrabold text-ink" id="gnw-title">Prêt à manipuler les Stablecoins & la Tokenisation ?</h3>
+        <p class="text-xs sm:text-sm text-ink-soft" id="gnw-desc">Passez à l'Atelier #1 : 6 chapitres et 6 simulateurs interactifs (Mint & Burn, collatéralisation, course de transfert, immeuble tokenisé).</p>
+      </div>
+      <button onclick="switchView('workshop1')" id="gnw-btn" class="studio-btn-primary shrink-0 rounded-full px-6 py-3 text-xs sm:text-sm font-bold text-white">Ouvrir l'Atelier #1 →</button>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: MARCHÉS (COURS EN DIRECT COINGECKO + CONVERTISSEUR + SVG)     -->
+  <!-- ===================================================================== -->
+  <main id="view-markets" class="hidden w-full flex-1 mx-auto max-w-5xl px-4 sm:px-6 pb-16 pt-8 space-y-8">
+    <section class="studio-hero rounded-3xl p-6 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-2xl">
+        <div class="inline-flex items-center gap-2 rounded-full border border-studio-line bg-surface-2 px-3 py-1 text-xs font-bold text-ink-soft">
+          <span id="mkt-live-dot" class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="mkt-live-status">Flux CoinGecko en direct</span>
+        </div>
+        <h1 id="mkt-title" class="text-2xl sm:text-4xl font-extrabold text-ink">Marchés & Cours en direct</h1>
+        <p id="mkt-desc" class="text-sm text-ink-soft">Suivez l'évolution des principales cryptomonnaies, stablecoins et actifs tokenisés (or), et convertissez instantanément vos euros.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <span id="mkt-updated" class="text-[11px] font-mono-code text-ink-faint">Actualisé</span>
+        <button onclick="fetchLiveMarkets(true)" class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-4 py-2 text-xs font-bold text-ink hover:border-accent transition">
+          <span id="mkt-refresh-icon">↻</span>
+          <span id="mkt-refresh-lbl">Actualiser</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CONVERTER + 7D SVG SPARKLINE CARD -->
+    <div class="grid gap-6 lg:grid-cols-12">
+      <!-- Converter (5 cols) -->
+      <div class="lg:col-span-5 studio-card rounded-3xl p-6 space-y-4">
+        <h2 id="conv-title" class="text-base font-extrabold text-ink">💱 Convertisseur EUR ⇄ Crypto</h2>
+        <div class="space-y-3">
+          <div>
+            <label id="conv-eur-lbl" class="block text-xs font-bold text-ink-soft mb-1">Montant en Euros (€)</label>
+            <input id="conv-eur-input" type="number" min="0" step="10" value="100" oninput="syncConverter('eur')" class="w-full rounded-2xl border border-line bg-surface-2 px-4 py-3 font-mono-code text-base font-bold text-ink outline-none focus:border-accent" />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-ink-faint">⇄</span>
+            <select id="conv-asset-select" onchange="onConverterAssetChange(this.value)" class="rounded-xl border border-line bg-surface-2 px-3 py-1.5 text-xs font-bold text-ink outline-none focus:border-accent"></select>
+          </div>
+          <div>
+            <label id="conv-crypto-lbl" class="block text-xs font-bold text-ink-soft mb-1">Équivalent en actif numérique</label>
+            <input id="conv-crypto-input" type="number" min="0" step="any" oninput="syncConverter('crypto')" class="w-full rounded-2xl border border-line bg-surface-2 px-4 py-3 font-mono-code text-base font-bold text-accent outline-none focus:border-accent" />
+          </div>
+        </div>
+        <p id="conv-rate-info" class="text-xs font-mono-code text-ink-faint"></p>
+      </div>
+
+      <!-- 7-day SVG Chart (7 cols) -->
+      <div class="lg:col-span-7 studio-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span id="chart-cat-badge" class="rounded-full border border-gold/40 bg-gold-soft px-2.5 py-0.5 text-[11px] font-bold text-gold">Layer 1</span>
+            <h3 id="chart-asset-title" class="mt-1 text-xl font-extrabold text-ink">Bitcoin (BTC)</h3>
+          </div>
+          <div class="text-right">
+            <div id="chart-asset-price" class="font-mono-code text-2xl font-extrabold text-ink">88 450 €</div>
+            <div id="chart-asset-chg" class="font-mono-code text-xs font-bold text-money">+3,40 % (24h)</div>
+          </div>
+        </div>
+        <div id="market-svg-container" class="w-full overflow-hidden rounded-2xl border border-line bg-surface-2 p-3"></div>
+        <p id="chart-asset-note" class="text-xs leading-relaxed text-ink-soft"></p>
+      </div>
+    </div>
+
+    <!-- ASSET TABLE -->
+    <div class="studio-card overflow-hidden rounded-3xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-6 py-4">
+        <h3 id="mkt-table-title" class="font-bold text-ink">Actifs suivis (cliquez sur une ligne pour afficher le graphique)</h3>
+        <div class="flex gap-1.5">
+          <button onclick="setMarketFilter('all')" id="mf-all" class="rounded-full bg-accent px-3 py-1 text-xs font-bold text-white">Tous</button>
+          <button onclick="setMarketFilter('l1')" id="mf-l1" class="rounded-full border border-line bg-surface-2 px-3 py-1 text-xs font-bold text-ink-soft">Cryptos</button>
+          <button onclick="setMarketFilter('stable')" id="mf-stable" class="rounded-full border border-line bg-surface-2 px-3 py-1 text-xs font-bold text-ink-soft">Stablecoins & RWA</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="border-b border-line bg-surface-2 text-[11px] font-extrabold uppercase tracking-wider text-ink-faint">
+            <tr>
+              <th class="px-5 py-3.5" id="th-asset">Actif</th>
+              <th class="px-5 py-3.5" id="th-cat">Catégorie</th>
+              <th class="px-5 py-3.5 text-right" id="th-eur">Prix (EUR)</th>
+              <th class="px-5 py-3.5 text-right hidden sm:table-cell" id="th-usd">Prix (USD)</th>
+              <th class="px-5 py-3.5 text-right" id="th-chg">24 h</th>
+              <th class="px-5 py-3.5 text-right hidden md:table-cell" id="th-cap">Cap.</th>
+            </tr>
+          </thead>
+          <tbody id="markets-tbody" class="divide-y divide-line"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: NEWS & VEILLE FINTECH / CRYPTO                                -->
+  <!-- ===================================================================== -->
+  <main id="view-news" class="hidden w-full flex-1 mx-auto max-w-5xl px-4 sm:px-6 pb-16 pt-8 space-y-8">
+    <section class="studio-hero rounded-3xl p-6 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-2xl">
+        <div class="inline-flex items-center gap-2 rounded-full border border-studio-line bg-surface-2 px-3 py-1 text-xs font-bold text-ink-soft">
+          <span class="h-2 w-2 rounded-full bg-accent"></span>
+          <span id="news-badge">Veille Pôle Crypto & Fintech</span>
+        </div>
+        <h1 id="news-title" class="text-2xl sm:text-4xl font-extrabold text-ink">Actualités & Décryptages</h1>
+        <p id="news-desc" class="text-sm text-ink-soft">L'essentiel de l'actualité régulation (MiCA), stablecoins, tokenisation institutionnelle et marchés.</p>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="setNewsFilter('all')" id="nf-all" class="rounded-full bg-accent px-3.5 py-1.5 text-xs font-bold text-white">Tout</button>
+        <button onclick="setNewsFilter('mica')" id="nf-mica" class="rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink-soft">Régulation & MiCA</button>
+        <button onclick="setNewsFilter('stablecoins')" id="nf-stablecoins" class="rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink-soft">Stablecoins & RWA</button>
+        <button onclick="setNewsFilter('market')" id="nf-market" class="rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink-soft">Marchés & Macro</button>
+      </div>
+    </section>
+
+    <div id="news-grid" class="grid gap-5 md:grid-cols-2"></div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 4: LEXIQUE INTERACTIF (30 TERMES + RECHERCHE + INDEX A-Z)        -->
+  <!-- ===================================================================== -->
+  <main id="view-glossary" class="hidden w-full flex-1 mx-auto max-w-5xl px-4 sm:px-6 pb-16 pt-8 space-y-8">
+    <section class="studio-hero rounded-3xl p-6 sm:p-9 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="inline-block rounded-full border border-gold/40 bg-gold-soft px-3 py-0.5 text-[11px] font-bold text-gold" id="lex-badge">30 définitions essentielles</span>
+          <h1 id="lex-title" class="mt-2 text-2xl sm:text-4xl font-extrabold text-ink">Lexique Crypto & Web3</h1>
+        </div>
+        <span id="lex-count" class="rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-accent">30 termes</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="lex-search" type="text" oninput="onLexSearch(this.value)" placeholder="Rechercher un terme (ex: Blockchain, Mint, Clé privée, MiCA…)" class="w-full rounded-2xl border border-line bg-surface-2 px-4 py-3 text-sm font-medium text-ink outline-none focus:border-accent" />
+        <button onclick="resetLexFilters()" id="lex-reset-btn" class="shrink-0 rounded-2xl border border-line bg-surface-2 px-4 py-3 text-xs font-bold text-ink-soft hover:text-ink">Réinitialiser</button>
+      </div>
+
+      <!-- Theme filters -->
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="setLexCat('all')" id="lc-all" class="rounded-full bg-accent px-3.5 py-1.5 text-xs font-bold text-white">Tous</button>
+        <button onclick="setLexCat('core')" id="lc-core" class="rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink-soft">Fondamentaux</button>
+        <button onclick="setLexCat('security')" id="lc-security" class="rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink-soft">Sécurité & Wallets</button>
+        <button onclick="setLexCat('stable')" id="lc-stable" class="rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink-soft">Stablecoins & RWA</button>
+        <button onclick="setLexCat('market')" id="lc-market" class="rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink-soft">Régulation & Marchés</button>
+      </div>
+
+      <!-- A-Z Quick Index -->
+      <div id="lex-az-bar" class="flex flex-wrap gap-1 pt-1"></div>
+    </section>
+
+    <div id="lex-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 5: ATELIER #1 — STABLECOINS & TOKENISATION (6 SIMULATEURS)       -->
+  <!-- ===================================================================== -->
+  <main id="view-workshop1" class="hidden w-full flex-1 mx-auto max-w-3xl px-4 sm:px-6 pb-16 pt-8">
+    <section class="studio-hero rounded-3xl px-6 py-10 text-center sm:px-12 sm:py-12">
+      <p id="w1-eyebrow" class="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-studio-line bg-surface-2 px-4 py-1 text-xs font-medium text-ink-soft">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        <span>Atelier interactif #1 · 20 min · 6 simulateurs</span>
+      </p>
+      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
+        <span id="w1-t1">L'argent qui voyage </span>
+        <span id="w1-t2" class="font-serif-ed italic font-normal text-accent block sm:inline">comme un e-mail.</span>
+      </h1>
+      <p id="w1-lead" class="mx-auto mt-4 max-w-2xl text-base text-ink-soft">
+        Stablecoins, réserve 1:1, collatéralisation, tokenisation d'actifs réels (RWA) : manipulez chaque mécanisme directement dans votre navigateur.
+      </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a href="#w1-c1" id="w1-cta" class="studio-btn-primary rounded-full px-6 py-3 text-sm font-bold text-white">Commencer l'atelier ↓</a>
+        <a href="#w1-quiz" id="w1-cta-quiz" class="rounded-full border border-studio-line bg-surface-2 px-5 py-3 text-sm font-semibold text-ink hover:border-accent">Quiz final</a>
+      </div>
+    </section>
+
+    <hr class="studio-rule" />
+
+    <!-- W1 CH 1: SHARED LEDGER -->
+    <section id="w1-c1" class="py-10 space-y-5">
+      <div class="text-xs font-bold uppercase tracking-widest text-gold" id="w1c1-k">Chapitre 1 · Le grand livre partagé</div>
+      <h2 class="text-2xl font-extrabold text-ink" id="w1c1-t">1. Un cahier de comptes impossible à falsifier seul</h2>
+      <div id="w1c1-p" class="space-y-3 text-base leading-relaxed text-ink"></div>
+      <div class="studio-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-ink" id="w1s1-t">📒 Simulateur : Consensus entre 5 nœuds</h3>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="sim1AddTx()" id="w1s1-add" class="rounded-full bg-accent px-3.5 py-1.5 text-xs font-bold text-white">+ Valider virement 50 €</button>
+            <button onclick="sim1Tamper()" id="w1s1-tamper" class="rounded-full bg-danger px-3.5 py-1.5 text-xs font-bold text-white">⚠️ Falsifier Nœud #3</button>
+          </div>
+        </div>
+        <div id="w1s1-nodes" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+        <p id="w1s1-status" class="text-xs font-semibold text-ink-soft"></p>
+      </div>
+    </section>
+
+    <hr class="studio-rule" />
+
+    <!-- W1 CH 2: MINT & BURN -->
+    <section id="w1-c2" class="py-10 space-y-5">
+      <div class="text-xs font-bold uppercase tracking-widest text-gold" id="w1c2-k">Chapitre 2 · La réserve 1:1</div>
+      <h2 class="text-2xl font-extrabold text-ink" id="w1c2-t">2. Mécanisme Mint & Burn d'un stablecoin</h2>
+      <div id="w1c2-p" class="space-y-3 text-base leading-relaxed text-ink"></div>
+      <div class="studio-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-ink" id="w1s2-t">🏦 Simulateur : Coffre de réserve & Jetons en circulation</h3>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="sim2Mint(100)" id="w1s2-mint" class="rounded-full bg-money px-3.5 py-1.5 text-xs font-bold text-white">+ Déposer 100 € (Mint)</button>
+            <button onclick="sim2Burn(100)" id="w1s2-burn" class="rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink">− Rembourser 100 € (Burn)</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-line bg-surface-2 p-4 text-center">
+            <div class="text-xs font-bold text-ink-soft" id="w1s2-res-lbl">Réserve bancaire (€)</div>
+            <div id="w1s2-res-val" class="mt-1 font-mono-code text-2xl font-extrabold text-money">1 000 €</div>
+          </div>
+          <div class="rounded-2xl border border-line bg-surface-2 p-4 text-center">
+            <div class="text-xs font-bold text-ink-soft" id="w1s2-sup-lbl">Jetons EURC émis</div>
+            <div id="w1s2-sup-val" class="mt-1 font-mono-code text-2xl font-extrabold text-accent">1 000 EURC</div>
+          </div>
+        </div>
+        <p id="w1s2-log" class="text-xs font-semibold text-gold"></p>
+      </div>
+    </section>
+
+    <hr class="studio-rule" />
+
+    <!-- W1 CH 3: 3 FAMILIES OF STABLECOINS -->
+    <section id="w1-c3" class="py-10 space-y-5">
+      <div class="text-xs font-bold uppercase tracking-widest text-gold" id="w1c3-k">Chapitre 3 · Les 3 modèles</div>
+      <h2 class="text-2xl font-extrabold text-ink" id="w1c3-t">3. Fiat-backed, Crypto-collatéralisé ou Algorithmique ?</h2>
+      <div id="w1c3-p" class="space-y-3 text-base leading-relaxed text-ink"></div>
+      <div class="studio-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setFamTab('fiat')" id="fam-tab-fiat" class="rounded-full bg-accent px-3.5 py-1.5 text-xs font-bold text-white">1. Fiat (USDC / EURC)</button>
+          <button onclick="setFamTab('crypto')" id="fam-tab-crypto" class="rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink-soft">2. Crypto (DAI / USDS)</button>
+          <button onclick="setFamTab('algo')" id="fam-tab-algo" class="rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink-soft">3. Algorithmique</button>
+        </div>
+        <div id="fam-panel" class="rounded-2xl border border-line bg-surface-2 p-4 space-y-3 text-sm text-ink"></div>
+      </div>
+    </section>
+
+    <hr class="studio-rule" />
+
+    <!-- W1 CH 4: INTERNATIONAL TRANSFER RACE -->
+    <section id="w1-c4" class="py-10 space-y-5">
+      <div class="text-xs font-bold uppercase tracking-widest text-gold" id="w1c4-k">Chapitre 4 · Cas d'usage</div>
+      <h2 class="text-2xl font-extrabold text-ink" id="w1c4-t">4. La course du transfert international (Paris → Dakar)</h2>
+      <div id="w1c4-p" class="space-y-3 text-base leading-relaxed text-ink"></div>
+      <div class="studio-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-bold text-ink" id="w1s4-t">🏁 Comparateur en direct : 500 € envoyés un vendredi soir</h3>
+          <button onclick="runTransferRace()" id="w1s4-btn" class="studio-btn-primary rounded-full px-4 py-1.5 text-xs font-bold text-white">Lancer la course ▶</button>
+        </div>
+        <div class="space-y-3 text-xs">
+          <div class="space-y-1">
+            <div class="flex justify-between font-bold"><span>⚡ Stablecoin EURC / USDC</span><span id="race-sc-lbl" class="text-money">Prêt</span></div>
+            <div class="h-3 overflow-hidden rounded-full bg-surface-2"><div id="race-sc-bar" class="h-full w-0 bg-money transition-all duration-500"></div></div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between font-bold"><span>🏦 Virement bancaire SWIFT</span><span id="race-bk-lbl" class="text-ink-soft">Prêt</span></div>
+            <div class="h-3 overflow-hidden rounded-full bg-surface-2"><div id="race-bk-bar" class="h-full w-0 bg-gold transition-all duration-1000"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="studio-rule" />
+
+    <!-- W1 CH 5: TOKENIZATION (RWA) -->
+    <section id="w1-c5" class="py-10 space-y-5">
+      <div class="text-xs font-bold uppercase tracking-widest text-gold" id="w1c5-k">Chapitre 5 · Real-World Assets (RWA)</div>
+      <h2 class="text-2xl font-extrabold text-ink" id="w1c5-t">5. La tokenisation : fractionner l'immobilier et les obligations</h2>
+      <div id="w1c5-p" class="space-y-3 text-base leading-relaxed text-ink"></div>
+      <div class="studio-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex justify-between text-sm font-bold">
+          <span id="w1s5-lbl">Votre investissement dans un immeuble parisien (1 000 000 €)</span>
+          <span id="w1s5-inv" class="font-mono-code text-accent">500 € (5 parts)</span>
+        </div>
+        <input type="range" min="100" max="10000" step="100" value="500" oninput="updateRwaSim(this.value)" />
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="rounded-2xl border border-line bg-surface-2 p-3">
+            <div class="text-[11px] text-ink-faint" id="w1s5-k1">Parts détenues</div>
+            <div id="w1s5-v1" class="mt-1 font-mono-code text-base font-extrabold text-ink">0,05 %</div>
+          </div>
+          <div class="rounded-2xl border border-line bg-surface-2 p-3">
+            <div class="text-[11px] text-ink-faint" id="w1s5-k2">Loyer annuel (4,8 %)</div>
+            <div id="w1s5-v2" class="mt-1 font-mono-code text-base font-extrabold text-money">24,00 €</div>
+          </div>
+          <div class="rounded-2xl border border-line bg-surface-2 p-3">
+            <div class="text-[11px] text-ink-faint" id="w1s5-k3">Liquidité</div>
+            <div class="mt-1 text-xs font-extrabold text-gold">24h / 24</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="studio-rule" />
+
+    <!-- W1 CH 6: RISKS & DEPEG STRESS TEST -->
+    <section id="w1-c6" class="py-10 space-y-5">
+      <div class="text-xs font-bold uppercase tracking-widest text-gold" id="w1c6-k">Chapitre 6 · Risques & Régulation MiCA</div>
+      <h2 class="text-2xl font-extrabold text-ink" id="w1c6-t">6. Le risque de Depeg et le cadre européen MiCA</h2>
+      <div id="w1c6-p" class="space-y-3 text-base leading-relaxed text-ink"></div>
+      <div class="studio-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-ink" id="w1s6-t">📉 Stress-Test : Réaction face à une panique de retraits</h3>
+          <div class="flex gap-1.5">
+            <button onclick="runDepegSim('mica')" id="w1s6-b1" class="rounded-full bg-money px-3 py-1 text-xs font-bold text-white">Émetteur agréé MiCA</button>
+            <button onclick="runDepegSim('opaque')" id="w1s6-b2" class="rounded-full bg-danger px-3 py-1 text-xs font-bold text-white">Réserves opaques</button>
+          </div>
+        </div>
+        <div id="w1s6-out" class="rounded-2xl border border-line bg-surface-2 p-4 text-xs sm:text-sm leading-relaxed text-ink"></div>
+      </div>
+    </section>
+
+    <hr class="studio-rule" />
+
+    <!-- WORKSHOP 1 FINAL QUIZ -->
+    <section id="w1-quiz" class="py-10 space-y-5">
+      <div class="text-xs font-bold uppercase tracking-widest text-gold" id="w1qz-k">Validation Atelier #1</div>
+      <h2 class="text-2xl font-extrabold text-ink" id="w1qz-t">Quiz : Maîtrisez-vous les Stablecoins & la Tokenisation ?</h2>
+      <div id="w1-quiz-card" class="studio-card rounded-3xl p-6 sm:p-8"></div>
+    </section>
+  </main>
+
+  <!-- ASSOCIATION SHOWCASE: LES TAUREAUX DU PANTHÉON (10 ANS) -->
+  <section class="mx-auto w-full max-w-5xl px-4 sm:px-6 pb-12">
+    <div class="studio-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-start gap-4">
+        <div class="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-2xl border border-[#8e7dff]/50 bg-white shadow-sm">
+          <img data-taureaux-logo src="./logo-taureaux-10ans.webp" alt="Logo Les Taureaux du Panthéon — 10 ans" onerror="handleLogoError(this)" class="h-full w-full object-contain p-1" />
+          <span class="logo-fallback hidden font-display-ed text-xs font-extrabold text-[#141b3d]">TP·10</span>
+        </div>
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold-soft px-3 py-0.5 text-[11px] font-bold text-gold">
+            <span id="asso-badge">2017 — 2027 · 10 ans d'éducation financière</span>
+          </div>
+          <h3 id="asso-title" class="text-lg sm:text-xl font-extrabold text-ink">Les Taureaux du Panthéon · Pôle Crypto & Fintech</h3>
+          <p id="asso-desc" class="text-xs sm:text-sm leading-relaxed text-ink-soft max-w-2xl">
+            Association étudiante de finance de l'Université Paris 1 Panthéon-Sorbonne.
+          </p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0 w-full md:w-auto">
+        <a href="https://www.instagram.com/taureauxdupantheon/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Les Taureaux du Panthéon" class="inline-flex items-center justify-center gap-2 rounded-full border border-studio-line bg-surface-2 px-4 py-2.5 text-xs font-bold text-ink hover:border-accent transition">
+          <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>Instagram</span>
+        </a>
+        <a href="https://www.linkedin.com/in/taureauxdupantheon/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Les Taureaux du Panthéon" class="inline-flex items-center justify-center gap-2 rounded-full border border-studio-line bg-surface-2 px-4 py-2.5 text-xs font-bold text-ink hover:border-accent transition">
+          <svg class="h-4 w-4 text-[#0A66C2]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+        <button onclick="shareGuideUrl()" class="studio-btn-primary inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold text-white">
+          <span>🔗</span>
+          <span id="asso-share-lbl">Partager le guide</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTINUOUS LIVE CRYPTOS, STABLECOINS & RWA TICKER STRIP -->
+  <div class="w-full overflow-hidden border-y border-studio-line bg-bg/85 backdrop-blur-md py-3">
+    <div id="rwa-ticker-track" class="rwa-ticker-track items-center gap-2.5 px-3"></div>
+  </div>
+
+  <!-- STUDIO FOOTER -->
+  <footer class="border-t border-studio-line bg-bg/90 py-8 px-4 text-center text-xs text-ink-faint">
+    <div class="mx-auto mb-3 relative grid h-11 w-11 place-items-center overflow-hidden rounded-full border border-[#c99a3e]/80 bg-white shadow-xs">
+      <img data-taureaux-logo src="./logo-taureaux-10ans.webp" alt="Logo Les Taureaux du Panthéon — 10 ans" onerror="handleLogoError(this)" class="h-full w-full object-contain p-0.5" />
+      <span class="logo-fallback hidden font-display-ed text-[10px] font-extrabold text-[#141b3d]">TP·10</span>
+    </div>
+    <p id="footer-team" class="font-bold text-ink">Le Guide Crypto — Conçu par le pôle Crypto & Fintech des Taureaux du Panthéon</p>
+    <p id="footer-asso-sub" class="mt-1 text-[11px] text-ink-soft">Association étudiante de finance de l'Université Paris 1 Panthéon-Sorbonne.</p>
+    <p class="mt-1 text-[11px] font-medium text-gold">2017 — 2027 · 10 ans</p>
+    <div class="mt-3 flex items-center justify-center gap-3">
+      <a href="https://www.instagram.com/taureauxdupantheon/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Les Taureaux du Panthéon" class="inline-flex items-center gap-1.5 rounded-full border border-studio-line bg-surface px-3 py-1.5 text-[11px] font-bold text-ink hover:border-accent transition">
+        <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>Instagram</span>
+      </a>
+      <a href="https://www.linkedin.com/in/taureauxdupantheon/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Les Taureaux du Panthéon" class="inline-flex items-center gap-1.5 rounded-full border border-studio-line bg-surface px-3 py-1.5 text-[11px] font-bold text-ink hover:border-accent transition">
+        <svg class="h-3.5 w-3.5 text-[#0A66C2]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+        </svg>
+        <span>LinkedIn</span>
+      </a>
+    </div>
+    <p id="footer-disc" class="mt-3">Contenu pédagogique uniquement — ceci n'est pas un conseil en investissement.</p>
+  </footer>
+
+<script>
+// =========================================================================
+// 1. OFFICIAL LOGO SOURCE (SINGLE POINT OF TRUTH)
+// =========================================================================
+const LOGO_SRC = './logo-taureaux-10ans.webp';
+
+function applyOfficialLogo() {
+  const fav = document.getElementById('site-favicon');
+  if (fav) fav.href = LOGO_SRC;
+  document.querySelectorAll('img[data-taureaux-logo]').forEach(img => {
+    img.src = LOGO_SRC;
+  });
+}
+
+function handleLogoError(imgEl) {
+  imgEl.style.display = 'none';
+  const fallback = imgEl.parentElement && imgEl.parentElement.querySelector('.logo-fallback');
+  if (fallback) fallback.classList.remove('hidden');
+}
+
+// =========================================================================
+// 2. GLOBAL STATE & DICTIONARY (30 ESSENTIAL TERMS)
+// =========================================================================
+let LANG = 'fr';
+let CURRENT_VIEW = 'guide';
+
+const DICTIONARY_TERMS = [
+  { key: 'blockchain', cat: 'core', catFr: 'Fondamentaux', catEn: 'Fundamentals', termFr: 'Blockchain', termEn: 'Blockchain', defFr: 'Registre numérique partagé, répliqué sur des milliers d’ordinateurs (nœuds), où les transactions sont regroupées en blocs liés cryptographiquement et infalsifiables.', defEn: 'Shared digital ledger replicated across thousands of computers (nodes), where transactions are grouped into cryptographically linked, tamper-evident blocks.', exFr: 'Bitcoin et Ethereum sont deux blockchains publiques majeures.', exEn: 'Bitcoin and Ethereum are two major public blockchains.', patternsFr: ['blockchain', 'blockchains'], patternsEn: ['blockchain', 'blockchains'] },
+  { key: 'cryptomonnaie', cat: 'core', catFr: 'Fondamentaux', catEn: 'Fundamentals', termFr: 'Cryptomonnaie', termEn: 'Cryptocurrency', defFr: 'Actif numérique sécurisé par la cryptographie qui circule sur une blockchain sans banque centrale ni intermédiaire unique.', defEn: 'Digital asset secured by cryptography that circulates on a blockchain without a central bank or single intermediary.', exFr: 'Le Bitcoin (BTC) et l’Ether (ETH) sont des cryptomonnaies natives.', exEn: 'Bitcoin (BTC) and Ether (ETH) are native cryptocurrencies.', patternsFr: ['cryptomonnaie', 'cryptomonnaies'], patternsEn: ['cryptocurrency', 'cryptocurrencies'] },
+  { key: 'noeud', cat: 'core', catFr: 'Fondamentaux', catEn: 'Fundamentals', termFr: 'Nœud (Node)', termEn: 'Node', defFr: 'Ordinateur connecté au réseau blockchain qui conserve une copie du registre, vérifie la validité des transactions et relaie les nouveaux blocs.', defEn: 'Computer connected to a blockchain network that stores a copy of the ledger, verifies transactions, and relays new blocks.', exFr: 'Plus il y a de nœuds indépendants, plus le réseau est décentralisé.', exEn: 'The more independent nodes exist, the more decentralized the network is.', patternsFr: ['nœud', 'nœuds'], patternsEn: ['node', 'nodes'] },
+  { key: 'consensus', cat: 'core', catFr: 'Fondamentaux', catEn: 'Fundamentals', termFr: 'Consensus', termEn: 'Consensus', defFr: 'Mécanisme par lequel la majorité des nœuds d’un réseau s’accorde sur l’état valide du registre sans autorité centrale.', defEn: 'Mechanism by which the majority of nodes in a network agree on the valid state of the ledger without a central authority.', exFr: 'La Preuve de Travail (PoW) et la Preuve d’Enjeu (PoS) sont des algorithmes de consensus.', exEn: 'Proof of Work (PoW) and Proof of Stake (PoS) are consensus algorithms.', patternsFr: ['consensus'], patternsEn: ['consensus'] },
+  { key: 'decentralisation', cat: 'core', catFr: 'Fondamentaux', catEn: 'Fundamentals', termFr: 'Décentralisation', termEn: 'Decentralization', defFr: 'Distribution du pouvoir de validation et de stockage entre de nombreux acteurs indépendants plutôt qu’un serveur central unique.', defEn: 'Distribution of validation and storage power across many independent participants rather than one central server.', exFr: 'Aucune entreprise ni aucun État ne peut arrêter seul le réseau Bitcoin.', exEn: 'No single company or government can unilaterally shut down the Bitcoin network.', patternsFr: ['décentralisé', 'décentralisée', 'décentralisation'], patternsEn: ['decentralized', 'decentralization'] },
+  { key: 'hash', cat: 'core', catFr: 'Fondamentaux', catEn: 'Fundamentals', termFr: 'Hachage (Hash)', termEn: 'Hash', defFr: 'Empreinte numérique unique de longueur fixe générée par une fonction mathématique : la moindre modification des données change totalement le hash.', defEn: 'Unique fixed-length digital fingerprint generated by a mathematical function: changing a single character alters the entire hash.', exFr: 'Chaque bloc contient le hash du bloc précédent, formant une chaîne inviolable.', exEn: 'Each block includes the previous block’s hash, creating an unbreakable chain.', patternsFr: ['hash', 'hachage', 'cryptographiquement'], patternsEn: ['hash', 'hashing', 'cryptographically'] },
+  { key: 'smart-contract', cat: 'core', catFr: 'Fondamentaux', catEn: 'Fundamentals', termFr: 'Smart Contract (Contrat intelligent)', termEn: 'Smart Contract', defFr: 'Programme informatique autonome déployé sur une blockchain qui exécute automatiquement des règles dès que des conditions prévues sont remplies.', defEn: 'Self-executing program deployed on a blockchain that automatically enforces rules once predefined conditions are met.', exFr: 'Les stablecoins décentralisés et protocoles DeFi fonctionnent via des smart contracts.', exEn: 'Decentralized stablecoins and DeFi protocols run on smart contracts.', patternsFr: ['smart contract', 'smart contracts', 'contrat intelligent'], patternsEn: ['smart contract', 'smart contracts'] },
+  { key: 'gas', cat: 'core', catFr: 'Fondamentaux', catEn: 'Fundamentals', termFr: 'Frais de réseau (Gas)', termEn: 'Network Fees (Gas)', defFr: 'Rémunération payée aux validateurs d’une blockchain pour exécuter et enregistrer une transaction dans un bloc.', defEn: 'Fee paid to blockchain validators to execute and record a transaction inside a block.', exFr: 'Les frais de gas coûtent quelques centimes sur un Layer 2 (Arbitrum, Base) ou Solana.', exEn: 'Gas fees cost pennies on Layer 2s (Arbitrum, Base) or Solana.', patternsFr: ['frais de réseau', 'gas'], patternsEn: ['network fees', 'gas'] },
+  { key: 'layer2', cat: 'core', catFr: 'Fondamentaux', catEn: 'Fundamentals', termFr: 'Layer 2 (Couche 2)', termEn: 'Layer 2', defFr: 'Réseau secondaire construit au-dessus d’une blockchain principale (comme Ethereum) pour accélérer les transactions et diviser les frais par 100.', defEn: 'Secondary network built atop a main blockchain (such as Ethereum) to speed up transactions and slash fees by 100x.', exFr: 'Arbitrum, Optimism et Base sont des Layer 2 d’Ethereum.', exEn: 'Arbitrum, Optimism, and Base are Ethereum Layer 2 networks.', patternsFr: ['layer 2'], patternsEn: ['layer 2'] },
+  { key: 'fiat', cat: 'market', catFr: 'Régulation & Marchés', catEn: 'Regulation & Markets', termFr: 'Monnaie fiduciaire (Fiat)', termEn: 'Fiat Currency', defFr: 'Monnaie ayant cours légal émise par une banque centrale (euro, dollar, yen), dont la valeur repose sur la confiance institutionnelle.', defEn: 'Legal-tender currency issued by a central bank (euro, dollar, yen) whose value rests on institutional trust.', exFr: 'L’euro scriptural sur votre compte bancaire est une monnaie fiat.', exEn: 'The scriptural euro in your bank account is fiat money.', patternsFr: ['euro scriptural', 'monnaie fiduciaire', 'fiat'], patternsEn: ['scriptural euro', 'fiat currency', 'fiat'] },
+  { key: 'wallet', cat: 'security', catFr: 'Sécurité & Wallets', catEn: 'Security & Wallets', termFr: 'Wallet (Portefeuille numérique)', termEn: 'Wallet', defFr: 'Application ou appareil physique qui gère vos clés cryptographiques et vous permet de recevoir, conserver et envoyer des actifs numériques.', defEn: 'Software app or hardware device that manages your cryptographic keys so you can receive, hold, and send digital assets.', exFr: 'MetaMask, Rabby ou Ledger sont des wallets populaires.', exEn: 'MetaMask, Rabby, and Ledger are popular wallets.', patternsFr: ['wallet', 'portefeuille'], patternsEn: ['wallet'] },
+  { key: 'cle-publique', cat: 'security', catFr: 'Sécurité & Wallets', catEn: 'Security & Wallets', termFr: 'Clé publique / Adresse', termEn: 'Public Key / Address', defFr: 'Identifiant visible sur la blockchain (comparable à un IBAN) que vous pouvez partager librement pour recevoir des fonds.', defEn: 'Visible identifier on the blockchain (similar to an IBAN) that you can safely share to receive funds.', exFr: 'Une adresse Ethereum commence toujours par « 0x… ».', exEn: 'An Ethereum address always starts with “0x…”.', patternsFr: ['clé publique', 'adresse publique'], patternsEn: ['public key', 'public address'] },
+  { key: 'cle-privee', cat: 'security', catFr: 'Sécurité & Wallets', catEn: 'Security & Wallets', termFr: 'Clé privée', termEn: 'Private Key', defFr: 'Code secret cryptographique qui prouve que vous êtes propriétaire d’une adresse et permet de signer des transactions. Ne jamais la partager.', defEn: 'Secret cryptographic code proving ownership of an address and authorizing transactions. Never share it.', exFr: 'Quiconque détient votre clé privée peut transférer l’intégralité de vos fonds.', exEn: 'Anyone holding your private key can move all of your funds.', patternsFr: ['clé privée', 'clés privées'], patternsEn: ['private key', 'private keys'] },
+  { key: 'seed-phrase', cat: 'security', catFr: 'Sécurité & Wallets', catEn: 'Security & Wallets', termFr: 'Phrase de récupération (Seed phrase)', termEn: 'Seed Phrase', defFr: 'Suite de 12 ou 24 mots générée à la création d’un wallet permettant de restaurer l’accès à vos fonds si vous perdez votre appareil.', defEn: 'Sequence of 12 or 24 words generated when creating a wallet that restores access to your funds if you lose your device.', exFr: 'Notez votre seed phrase sur papier hors-ligne, jamais dans une capture d’écran.', exEn: 'Write your seed phrase on paper offline—never store it in a screenshot.', patternsFr: ['seed phrase', 'phrase de récupération'], patternsEn: ['seed phrase', 'recovery phrase'] },
+  { key: 'irreversibilite', cat: 'security', catFr: 'Sécurité & Wallets', catEn: 'Security & Wallets', termFr: 'Irréversibilité', termEn: 'Irreversibility', defFr: 'Propriété d’une transaction validée sur blockchain qui ne peut ni être annulée ni modifiée par une banque ou un tiers.', defEn: 'Property of a confirmed blockchain transaction that cannot be reversed or altered by any bank or third party.', exFr: 'Vérifiez toujours les premiers et derniers caractères de l’adresse avant d’envoyer.', exEn: 'Always double-check the first and last characters of an address before sending.', patternsFr: ['irréversible', 'irréversibilité'], patternsEn: ['irreversible', 'irreversibility'] },
+  { key: 'self-custody', cat: 'security', catFr: 'Sécurité & Wallets', catEn: 'Security & Wallets', termFr: 'Auto-garde (Self-Custody)', termEn: 'Self-Custody', defFr: 'Fait de détenir soi-même ses clés privées plutôt que de confier ses cryptos à une plateforme centralisée.', defEn: 'Holding your own private keys directly rather than leaving your crypto on a centralized exchange.', exFr: '« Not your keys, not your coins » résume le principe de la self-custody.', exEn: '“Not your keys, not your coins” summarizes self-custody.', patternsFr: ['self-custody', 'auto-garde'], patternsEn: ['self-custody'] },
+  { key: 'stablecoin', cat: 'stable', catFr: 'Stablecoins & RWA', catEn: 'Stablecoins & RWA', termFr: 'Stablecoin', termEn: 'Stablecoin', defFr: 'Cryptomonnaie conçue pour maintenir un prix stable par rapport à une monnaie de référence comme l’euro (EURC) ou le dollar (USDC).', defEn: 'Cryptocurrency engineered to maintain a stable price relative to a reference currency such as the euro (EURC) or US dollar (USDC).', exFr: '1 USDC est conçu pour valoir toujours 1,00 $.', exEn: '1 USDC is engineered to always equal $1.00.', patternsFr: ['stablecoin', 'stablecoins'], patternsEn: ['stablecoin', 'stablecoins'] },
+  { key: 'peg', cat: 'stable', catFr: 'Stablecoins & RWA', catEn: 'Stablecoins & RWA', termFr: 'Arrimage (Peg)', termEn: 'Peg', defFr: 'Parité fixe qu’un stablecoin s’engage à maintenir vis-à-vis d’un actif de référence (ex. 1 jeton = 1 €).', defEn: 'Fixed exchange parity that a stablecoin commits to maintaining against a reference asset (e.g., 1 token = €1).', exFr: 'L’arrimage d’EURC est indexé à 1:1 sur l’euro.', exEn: 'EURC’s peg is anchored 1:1 to the euro.', patternsFr: ['arrimage', 'peg'], patternsEn: ['peg'] },
+  { key: 'depeg', cat: 'stable', catFr: 'Stablecoins & RWA', catEn: 'Stablecoins & RWA', termFr: 'Décrochage (Depeg)', termEn: 'Depeg', defFr: 'Écart significatif entre le cours de marché d’un stablecoin et sa parité cible de 1 € ou 1 $ lors d’une crise de confiance.', defEn: 'Significant deviation between a stablecoin’s market price and its €1 or $1 target parity during a confidence shock.', exFr: 'En mars 2023, l’USDC a brièvement décroché à 0,87 $ suite à la faillite de SVB.', exEn: 'In March 2023, USDC briefly depegged to $0.87 following the SVB collapse.', patternsFr: ['décrochage', 'depeg'], patternsEn: ['depeg'] },
+  { key: 'mint', cat: 'stable', catFr: 'Stablecoins & RWA', catEn: 'Stablecoins & RWA', termFr: 'Mint (Émission)', termEn: 'Mint', defFr: 'Création de nouveaux jetons sur la blockchain lorsqu’un utilisateur ou une institution dépose des euros ou dollars en réserve.', defEn: 'Creation of new tokens on the blockchain when a user or institution deposits euros or dollars into reserve.', exFr: 'Vous déposez 100 € chez l’émetteur : 100 EURC sont mintés sur votre adresse.', exEn: 'You deposit €100 with the issuer: 100 EURC are minted to your address.', patternsFr: ['mint', 'mintés'], patternsEn: ['mint', 'minted'] },
+  { key: 'burn', cat: 'stable', catFr: 'Stablecoins & RWA', catEn: 'Stablecoins & RWA', termFr: 'Burn (Destruction)', termEn: 'Burn', defFr: 'Suppression définitive de jetons de la circulation lorsqu’un détenteur demande le remboursement de ses euros ou dollars.', defEn: 'Permanent removal of tokens from circulation when a holder redeems them back into euros or dollars.', exFr: 'Rendre 100 EURC entraîne leur burn et le virement de 100 € sur votre compte.', exEn: 'Redeeming 100 EURC burns the tokens and wires €100 back to your bank.', patternsFr: ['burn'], patternsEn: ['burn'] },
+  { key: 'reserve', cat: 'stable', catFr: 'Stablecoins & RWA', catEn: 'Stablecoins & RWA', termFr: 'Réserve 1:1', termEn: '1:1 Reserve', defFr: 'Ensemble des liquidités bancaires et bons du Trésor à court terme détenus par l’émetteur pour garantir chaque jeton en circulation.', defEn: 'Pool of bank cash and short-term Treasury bills held by the issuer to back every token in circulation.', exFr: 'Pour 1 milliard d’USDC émis, Circle détient au moins 1 milliard de dollars en réserve.', exEn: 'For every $1B USDC issued, Circle holds at least $1B in cash and T-bills.', patternsFr: ['réserve', 'réserves'], patternsEn: ['reserve', 'reserves'] },
+  { key: 'collateral', cat: 'stable', catFr: 'Stablecoins & RWA', catEn: 'Stablecoins & RWA', termFr: 'Collatéral / Surcollatéralisation', termEn: 'Collateral / Over-collateralization', defFr: 'Actifs bloqués en garantie dans un smart contract pour couvrir l’émission d’un stablecoin (souvent à plus de 150 % de sa valeur).', defEn: 'Assets locked as security in a smart contract to back stablecoin issuance (often above 150% of its value).', exFr: 'Bloquer 150 € d’ETH pour emprunter 100 DAI est une surcollatéralisation à 150 %.', exEn: 'Locking €150 of ETH to borrow 100 DAI is 150% over-collateralization.', patternsFr: ['collatéral', 'collatéralisation', 'surcollatéralisation', 'crypto-collatéralisé'], patternsEn: ['collateral', 'collateralized', 'over-collateralization'] },
+  { key: 'tokenisation', cat: 'stable', catFr: 'Stablecoins & RWA', catEn: 'Stablecoins & RWA', termFr: 'Tokenisation (RWA)', termEn: 'Tokenization (RWA)', defFr: 'Représentation numérique de droits sur un actif réel (immobilier, obligation, fonds monétaire, or) sous forme de jetons sur blockchain.', defEn: 'Digital representation of ownership rights in a real-world asset (real estate, bond, money market fund, gold) as blockchain tokens.', exFr: 'Le fonds BUIDL de BlackRock et les obligations SG-Forge sont des exemples majeurs de RWA.', exEn: 'BlackRock’s BUIDL fund and SG-Forge digital bonds are flagship RWA examples.', patternsFr: ['tokenisation', 'tokeniser', 'tokenisés', 'rwa'], patternsEn: ['tokenization', 'tokenize', 'tokenized', 'rwa'] },
+  { key: 'spv', cat: 'stable', catFr: 'Stablecoins & RWA', catEn: 'Stablecoins & RWA', termFr: 'SPV (Société dédiée)', termEn: 'SPV (Special Purpose Vehicle)', defFr: 'Structure juridique créée spécifiquement pour détenir un actif réel (ex. un immeuble) dont les parts sont ensuite représentées par des jetons.', defEn: 'Legal entity created specifically to hold a real-world asset (e.g., a building) whose shares are then represented by tokens.', exFr: 'La SPV garantit le lien juridique entre le jeton numérique et la propriété réelle.', exEn: 'The SPV anchors the legal link between the digital token and physical ownership.', patternsFr: ['spv'], patternsEn: ['spv'] },
+  { key: 'mica', cat: 'market', catFr: 'Régulation & Marchés', catEn: 'Regulation & Markets', termFr: 'Règlement MiCA', termEn: 'MiCA Regulation', defFr: 'Cadre réglementaire européen (Markets in Crypto-Assets) imposant aux émetteurs de stablecoins et prestataires crypto un agrément et une transparence stricte.', defEn: 'European regulatory framework (Markets in Crypto-Assets) requiring stablecoin issuers and crypto providers to hold authorization and strict reserve transparency.', exFr: 'MiCA interdit notamment les stablecoins algorithmiques non garantis dans l’UE.', exEn: 'MiCA notably prohibits unbacked algorithmic stablecoins across the EU.', patternsFr: ['mica'], patternsEn: ['mica'] },
+  { key: 'volatilite', cat: 'market', catFr: 'Régulation & Marchés', catEn: 'Regulation & Markets', termFr: 'Volatilité', termEn: 'Volatility', defFr: 'Amplitude et rapidité des variations du cours d’un actif financier à la hausse comme à la baisse.', defEn: 'Magnitude and speed of price fluctuations of a financial asset, both upward and downward.', exFr: 'Le Bitcoin présente une volatilité nettement supérieure à celle de l’euro ou d’un stablecoin.', exEn: 'Bitcoin exhibits significantly higher volatility than the euro or a stablecoin.', patternsFr: ['volatilité'], patternsEn: ['volatility'] },
+  { key: 'liquidite', cat: 'market', catFr: 'Régulation & Marchés', catEn: 'Regulation & Markets', termFr: 'Liquidité', termEn: 'Liquidity', defFr: 'Facilité et rapidité avec lesquelles un actif peut être acheté, vendu ou converti en espèces sans faire chuter son prix.', defEn: 'Ease and speed with which an asset can be bought, sold, or converted into cash without moving its price.', exFr: 'Les bons du Trésor américain à 3 mois sont des actifs ultra-liquides.', exEn: '3-month US Treasury bills are ultra-liquid assets.', patternsFr: ['liquidité', 'liquides'], patternsEn: ['liquidity', 'liquid'] },
+  { key: 'market-cap', cat: 'market', catFr: 'Régulation & Marchés', catEn: 'Regulation & Markets', termFr: 'Capitalisation (Market Cap)', termEn: 'Market Capitalization', defFr: 'Valeur totale d’un actif numérique, calculée en multipliant son prix unitaire par le nombre de jetons en circulation.', defEn: 'Total market value of a digital asset, calculated by multiplying its unit price by the circulating supply.', exFr: 'Une crypto à 10 € avec 100 millions de jetons a une market cap de 1 milliard €.', exEn: 'A €10 token with 100 million circulating units has a €1B market cap.', patternsFr: ['capitalisation', 'market cap'], patternsEn: ['market capitalization', 'market cap'] },
+  { key: 'defi', cat: 'core', catFr: 'Fondamentaux', catEn: 'Fundamentals', termFr: 'DeFi (Finance Décentralisée)', termEn: 'DeFi (Decentralized Finance)', defFr: 'Écosystème d’applications financières (prêt, emprunt, échange) fonctionnant automatiquement sur blockchain via des smart contracts sans banque.', defEn: 'Ecosystem of financial applications (lending, borrowing, trading) running autonomously on blockchains via smart contracts without banks.', exFr: 'Aave et Uniswap sont des protocoles phares de la DeFi.', exEn: 'Aave and Uniswap are flagship DeFi protocols.', patternsFr: ['defi', 'finance décentralisée'], patternsEn: ['defi', 'decentralized finance'] }
+];
+
+const MARKET_ASSETS = [
+  { id: 'bitcoin', sym: 'BTC', name: 'Bitcoin', cat: 'l1', catFr: 'Layer 1', catEn: 'Layer 1', eur: 88450, usd: 93315, chg: '+3,40 %', pos: true, cap: '1 750 Md€', series: [84100, 84900, 84500, 85600, 86200, 85900, 87100, 87800, 88100, 88450], noteFr: 'Premier actif numérique décentralisé, plafonné à 21 millions d’unités.', noteEn: 'First decentralized digital asset, hard-capped at 21 million units.' },
+  { id: 'ethereum', sym: 'ETH', name: 'Ethereum', cat: 'l1', catFr: 'Layer 1 · Smart Contracts', catEn: 'Layer 1 · Smart Contracts', eur: 3180, usd: 3355, chg: '+2,10 %', pos: true, cap: '383 Md€', series: [3050, 3080, 3040, 3095, 3110, 3140, 3125, 3150, 3165, 3180], noteFr: 'Infrastructure leader pour les smart contracts, les stablecoins et la tokenisation.', noteEn: 'Leading smart contract infrastructure for stablecoins and asset tokenization.' },
+  { id: 'solana', sym: 'SOL', name: 'Solana', cat: 'l1', catFr: 'Layer 1 · Haute vitesse', catEn: 'Layer 1 · High-speed', eur: 194, usd: 205, chg: '+4,15 %', pos: true, cap: '92 Md€', series: [182, 185, 184, 188, 190, 189, 191, 193, 192, 194], noteFr: 'Blockchain rapide à très faibles frais, très utilisée pour les paiements USDC.', noteEn: 'High-throughput, low-fee blockchain widely used for USDC payments.' },
+  { id: 'ripple', sym: 'XRP', name: 'XRP', cat: 'l1', catFr: 'Paiements transfrontaliers', catEn: 'Cross-border payments', eur: 2.18, usd: 2.30, chg: '+1,45 %', pos: true, cap: '124 Md€', series: [2.05, 2.08, 2.10, 2.09, 2.12, 2.15, 2.14, 2.16, 2.17, 2.18], noteFr: 'Réseau conçu pour le règlement interbancaire rapide et les liquidités internationales.', noteEn: 'Network engineered for fast interbank settlement and cross-border liquidity.' },
+  { id: 'usd-coin', sym: 'USDC', name: 'USD Coin (Circle)', cat: 'stable', catFr: 'Stablecoin · USD (MiCA)', catEn: 'Stablecoin · USD (MiCA)', eur: 0.948, usd: 1.000, chg: '0,00 %', pos: true, cap: '39 Md€', series: [0.948, 0.948, 0.947, 0.948, 0.949, 0.948, 0.948, 0.948, 0.948, 0.948], noteFr: 'Stablecoin dollar adossé 1:1 à des liquidités et bons du Trésor US, agréé MiCA.', noteEn: '1:1 USD-backed stablecoin backed by cash and US Treasuries, MiCA-authorized.' },
+  { id: 'euro-coin', sym: 'EURC', name: 'Euro Coin (Circle)', cat: 'stable', catFr: 'Stablecoin · EUR (MiCA)', catEn: 'Stablecoin · EUR (MiCA)', eur: 1.000, usd: 1.055, chg: '0,00 %', pos: true, cap: '0,22 Md€', series: [1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000], noteFr: 'Stablecoin euro arrimé 1:1 à l’euro pour les règlements instantanés en Europe.', noteEn: '1:1 euro-pegged stablecoin designed for instant European settlement.' },
+  { id: 'pax-gold', sym: 'PAXG', name: 'PAX Gold (Or tokenisé)', cat: 'stable', catFr: 'RWA · Or physique', catEn: 'RWA · Physical Gold', eur: 2540, usd: 2680, chg: '+0,65 %', pos: true, cap: '0,52 Md€', series: [2495, 2502, 2510, 2508, 2518, 2525, 2530, 2534, 2538, 2540], noteFr: 'Chaque jeton PAXG représente une once troy d’or physique conservée dans les coffres de Londres.', noteEn: 'Each PAXG token represents one fine troy ounce of physical gold stored in London vaults.' }
+];
+
+const NEWS_ITEMS = [
+  { cat: 'mica', dateFr: 'Décembre 2026', dateEn: 'December 2026', tagFr: 'Régulation & MiCA', tagEn: 'Regulation & MiCA', titleFr: 'Application pleine de MiCA en Europe : quel bilan pour les stablecoins euro ?', titleEn: 'Full MiCA enforcement in Europe: what impact on euro stablecoins?', descFr: 'Le cadre européen impose désormais des réserves cantonnées 1:1 et un agrément strict, favorisant l’émergence de stablecoins en euros conformes comme EURC et EURCV.', descEn: 'The European framework now enforces 1:1 segregated reserves and strict licensing, boosting compliant euro stablecoins like EURC and EURCV.', linkView: 'workshop1', linkFr: 'Explorer le chapitre MiCA (Atelier #1) →', linkEn: 'Explore MiCA chapter (Workshop #1) →' },
+  { cat: 'stablecoins', dateFr: 'Novembre 2026', dateEn: 'November 2026', tagFr: 'Stablecoins & RWA', tagEn: 'Stablecoins & RWA', titleFr: 'Les fonds monétaires tokenisés dépassent 3 milliards de dollars on-chain', titleEn: 'Tokenized money market funds surpass $3 billion on-chain', descFr: 'Des acteurs institutionnels comme BlackRock (BUIDL) et Société Générale-Forge démocratisent l’accès au rendement obligataire réglé en temps réel sur blockchain.', descEn: 'Institutional players like BlackRock (BUIDL) and Société Générale-Forge bring real-time settled Treasury yields onto public blockchains.', linkView: 'workshop1', linkFr: 'Tester le simulateur Tokenisation →', linkEn: 'Try the Tokenization simulator →' },
+  { cat: 'market', dateFr: 'Novembre 2026', dateEn: 'November 2026', tagFr: 'Marchés & Macro', tagEn: 'Markets & Macro', titleFr: 'Pourquoi les Layer 2 réduisent les frais de transaction sous 0,02 €', titleEn: 'Why Layer 2 networks drive transaction fees below €0.02', descFr: 'Grâce aux rollups (Arbitrum, Base, Optimism), les utilisateurs bénéficient de la sécurité d’Ethereum avec des coûts quasi nuls pour les paiements quotidiens.', descEn: 'Thanks to rollups (Arbitrum, Base, Optimism), users enjoy Ethereum’s security with near-zero fees for everyday transfers.', linkView: 'guide', linkFr: 'Comparer les frais dans le Guide →', linkEn: 'Compare fees in the Guide →' },
+  { cat: 'mica', dateFr: 'Octobre 2026', dateEn: 'October 2026', tagFr: 'Sécurité & Self-Custody', tagEn: 'Security & Self-Custody', titleFr: 'Bonnes pratiques Web3 : sécuriser sa seed phrase et éviter le phishing', titleEn: 'Web3 best practices: securing your seed phrase and avoiding phishing', descFr: 'Avec l’irréversibilité des transactions, la maîtrise de la distinction entre clé publique et clé privée reste la première compétence indispensable.', descEn: 'With irreversible transactions, mastering the distinction between public key and private key remains the #1 essential skill.', linkView: 'glossary', linkFr: 'Réviser les notions de sécurité →', linkEn: 'Review security concepts →' }
+];
+
+const CONTENT = {
+  fr: {
+    brandTitle: 'Le Guide Crypto',
+    brandSub: 'Les Taureaux du Panthéon · 10 ans',
+    tabs: { guide: 'Guide', markets: 'Marchés', news: 'News', glossary: 'Lexique', workshop1: 'Atelier #1' },
+    guideNav: [
+      { id: 'g-chap1', label: '1. Cryptomonnaie' },
+      { id: 'g-chap2', label: '2. Blockchain & Wallet' },
+      { id: 'g-wallet-sim', label: 'Simulateur Gas' },
+      { id: 'g-recap-quiz', label: 'Quiz & Certificat' }
+    ],
+    w1Nav: [
+      { id: 'w1-c1', label: '1. Consensus' },
+      { id: 'w1-c2', label: '2. Mint & Burn' },
+      { id: 'w1-c3', label: '3. 3 Familles' },
+      { id: 'w1-c4', label: '4. Transfert' },
+      { id: 'w1-c5', label: '5. Tokenisation' },
+      { id: 'w1-c6', label: '6. Risques & MiCA' },
+      { id: 'w1-quiz', label: 'Quiz' }
+    ],
+    gHero: {
+      eyebrow: 'Édition 2026 · Pôle Crypto & Fintech · Guide interactif',
+      t1: 'Comprendre la crypto ',
+      t2: 'simplement et pas à pas.',
+      lead: 'Un parcours clair et progressif conçu pour maîtriser les fondamentaux : cryptomonnaie vs euro scriptural, fonctionnement d’une blockchain, sécurité de votre premier wallet, quiz de validation et ateliers pratiques.',
+      cta: 'Lire le chapitre 1 ↓',
+      ctaQuiz: 'Quiz du guide',
+      ctaW1: 'Atelier #1 · Stablecoins →',
+      s1: 'chapitres fondamentaux', s2: 'simulateurs', s3: 'définitions au clic'
+    },
+    gc1: {
+      kicker: 'Chapitre 1 · Définition & mécanisme',
+      title: '1. Qu’est-ce qu’une cryptomonnaie ?',
+      intro: 'Une cryptomonnaie est un actif monétaire numérique dont les soldes et transferts sont enregistrés sur un registre partagé appelé blockchain, sans banque centrale ni intermédiaire unique.',
+      proseTop: [
+        'Pour comprendre ce changement, comparons-le à l’<strong>euro scriptural</strong> de votre compte bancaire. Lorsque vous payez 20 € par carte, aucun billet ne se déplace : votre banque met simplement à jour son livre comptable interne en débitant votre compte et en créditant celui du commerçant. Ce système repose sur la confiance envers l’intermédiaire bancaire.',
+        'Une <strong>cryptomonnaie</strong> conserve cette logique de registre comptable, mais supprime le contrôle exclusif d’une entité unique. Le registre est répliqué simultanément sur des milliers de <strong>nœuds</strong> indépendants à travers le monde, et des règles de <strong>consensus</strong> déterminent quelles transactions sont valides. La <strong>blockchain</strong> désigne l’architecture et le registre partagé, tandis que la cryptomonnaie représente l’unité de compte inscrite dessus.'
+      ],
+      proseBottom: [
+        'Cette architecture permet de transférer de la valeur 24 h/24 à l’échelle mondiale sans demander d’autorisation. En contrepartie, l’utilisateur assume une responsabilité directe : toute transaction validée est <strong>irréversible</strong> et la perte de sa <strong>clé privée</strong> entraîne la perte définitive des fonds. Enfin, contrairement à un <strong>stablecoin</strong>, le cours d’une cryptomonnaie comme le Bitcoin est soumis à une forte <strong>volatilité</strong>.'
+      ],
+      cards: [
+        { tag: '24h / 24', title: 'Sans frontières ni horaires', desc: 'Les transactions circulent en continu, week-ends et jours fériés inclus.' },
+        { tag: 'Responsabilité', title: 'Irréversibilité des virements', desc: 'Aucune banque ne peut annuler une opération : vérifiez toujours l’adresse du destinataire.' },
+        { tag: 'Marché libre', title: 'Volatilité des cours', desc: 'En l’absence de banque centrale, le prix varie selon l’offre et la demande.' }
+      ],
+      takeaway: '<strong>À retenir :</strong> La blockchain est le registre numérique partagé ; la cryptomonnaie est l’unité de valeur qui y circule sans intermédiaire central.'
+    },
+    gc2: {
+      kicker: 'Chapitre 2 · Architecture & Sécurité',
+      title: '2. Comment fonctionne une blockchain et un wallet ?',
+      intro: 'Comment des milliers d’ordinateurs inconnus peuvent-ils tenir le même registre sans fraude ? Grâce au hachage cryptographique et aux paires de clés.',
+      prose: [
+        'Chaque transaction envoyée sur le réseau est regroupée avec d’autres dans un <strong>bloc</strong>. Chaque bloc est scellé par une empreinte mathématique unique appelée <strong>hash</strong>, qui intègre l’empreinte du bloc précédent. Modifier une ancienne transaction briserait toute la chaîne : les autres nœuds rejettent immédiatement toute falsification.',
+        'Pour interagir avec ce registre, vous utilisez un <strong>wallet</strong>. Celui-ci gère deux éléments complémentaires : votre <strong>clé publique</strong> (votre adresse visible, comparable à un IBAN pour recevoir des fonds) et votre <strong>clé privée</strong> (protégée par votre <strong>seed phrase</strong> de 12 ou 24 mots), qui signe vos envois. Enfin, chaque opération nécessite le paiement de <strong>frais de réseau (gas)</strong>, particulièrement faibles sur les réseaux <strong>Layer 2</strong> ou Solana.'
+      ],
+      cards: [
+        { tag: 'Intégrité', title: 'Chaînage par Hash', desc: 'Chaque bloc verrouille le précédent par cryptographie, rendant l’historique infalsifiable.' },
+        { tag: 'Identité', title: 'Clé publique vs Clé privée', desc: 'Partagez votre adresse publique pour recevoir ; gardez votre seed phrase strictement secrète.' },
+        { tag: 'Scalabilité', title: 'Réseaux Layer 2', desc: 'Arbitrum, Base ou Solana permettent d’envoyer des fonds en 1 seconde pour moins de 0,02 €.' }
+      ],
+      takeaway: '<strong>À retenir :</strong> Votre wallet ne « contient » pas physiquement vos cryptos : il conserve les clés cryptographiques prouvant que vous en êtes propriétaire sur la blockchain.'
+    },
+    ticker: [
+      { sym: 'USDC', val: '1 USDC ≈ 1,00 $ · MiCA', accent: 'text-money' },
+      { sym: 'EURC', val: '1 EURC = 1,00 € · Circle', accent: 'text-accent' },
+      { sym: 'BUIDL', val: 'Fonds monétaire tokenisé', accent: 'text-gold' },
+      { icon: '🏢', val: 'Immobilier fractionné RWA' },
+      { icon: '📜', val: 'Obligations numériques' }
+    ]
+  },
+  en: {
+    brandTitle: 'The Crypto Guide',
+    brandSub: 'Les Taureaux du Panthéon · 10 yrs',
+    tabs: { guide: 'Guide', markets: 'Markets', news: 'News', glossary: 'Glossary', workshop1: 'Workshop #1' },
+    guideNav: [
+      { id: 'g-chap1', label: '1. Cryptocurrency' },
+      { id: 'g-chap2', label: '2. Blockchain & Wallet' },
+      { id: 'g-wallet-sim', label: 'Gas Simulator' },
+      { id: 'g-recap-quiz', label: 'Quiz & Badge' }
+    ],
+    w1Nav: [
+      { id: 'w1-c1', label: '1. Consensus' },
+      { id: 'w1-c2', label: '2. Mint & Burn' },
+      { id: 'w1-c3', label: '3. 3 Families' },
+      { id: 'w1-c4', label: '4. Transfers' },
+      { id: 'w1-c5', label: '5. Tokenization' },
+      { id: 'w1-c6', label: '6. Risks & MiCA' },
+      { id: 'w1-quiz', label: 'Quiz' }
+    ],
+    gHero: {
+      eyebrow: '2026 Edition · Crypto & Fintech Division · Interactive Guide',
+      t1: 'Understanding crypto ',
+      t2: 'clearly and step by step.',
+      lead: 'A structured learning path designed to master the fundamentals: cryptocurrency vs. scriptural money, how blockchains work, securing your first wallet, validation quizzes, and hands-on workshops.',
+      cta: 'Read Chapter 1 ↓',
+      ctaQuiz: 'Guide Quiz',
+      ctaW1: 'Workshop #1 · Stablecoins →',
+      s1: 'core chapters', s2: 'simulators', s3: 'click-to-define terms'
+    },
+    gc1: {
+      kicker: 'Chapter 1 · Definition & Mechanics',
+      title: '1. What is a cryptocurrency?',
+      intro: 'A cryptocurrency is a digital monetary asset whose balances and transfers are recorded on a shared distributed ledger called a blockchain, without a central bank or single intermediary.',
+      proseTop: [
+        'To understand this shift, compare it to the <strong>scriptural euro</strong> in your bank account. When you pay €20 by card, no physical banknotes move: your bank simply updates its internal ledger by debiting your account and crediting the merchant. This model relies on trust in the banking intermediary.',
+        'A <strong>cryptocurrency</strong> keeps this accounting ledger logic while removing exclusive control by a single entity. The ledger is replicated simultaneously across thousands of independent <strong>nodes</strong> worldwide, and <strong>consensus</strong> rules determine which transactions are valid. The <strong>blockchain</strong> refers to the underlying architecture and shared ledger, whereas the cryptocurrency is the unit of account recorded on it.'
+      ],
+      proseBottom: [
+        'This architecture enables 24/7 global value transfers without seeking permission. In return, users assume direct responsibility: every confirmed transaction is <strong>irreversible</strong>, and losing your <strong>private key</strong> means permanent loss of funds. Finally, unlike a <strong>stablecoin</strong>, cryptocurrencies such as Bitcoin experience significant price <strong>volatility</strong>.'
+      ],
+      cards: [
+        { tag: '24 / 7', title: 'Borderless & always on', desc: 'Transactions settle continuously, including weekends and bank holidays.' },
+        { tag: 'Responsibility', title: 'Irreversible transfers', desc: 'No bank can reverse a transfer: always double-check the recipient address.' },
+        { tag: 'Open Market', title: 'Price volatility', desc: 'With no central bank peg, prices fluctuate based on supply and demand.' }
+      ],
+      takeaway: '<strong>Key takeaway:</strong> The blockchain is the shared digital ledger; the cryptocurrency is the unit of value circulating on it without a central intermediary.'
+    },
+    gc2: {
+      kicker: 'Chapter 2 · Architecture & Security',
+      title: '2. How do a blockchain and a wallet work?',
+      intro: 'How can thousands of mutually untrusted computers maintain the exact same ledger without fraud? Through cryptographic hashing and asymmetric key pairs.',
+      prose: [
+        'Every transaction broadcast to the network is bundled with others into a <strong>block</strong>. Each block is sealed with a unique mathematical fingerprint called a <strong>hash</strong>, which embeds the previous block’s fingerprint. Altering a past transaction would break the entire chain, causing all other nodes to reject the tampering.',
+        'To interact with this ledger, you use a <strong>wallet</strong>. It manages two complementary elements: your <strong>public key</strong> (your visible address, similar to an IBAN for receiving funds) and your <strong>private key</strong> (backed up by your 12- or 24-word <strong>seed phrase</strong>), which signs outgoing transfers. Each transaction requires paying <strong>network fees (gas)</strong>, which cost pennies on <strong>Layer 2</strong> networks or Solana.'
+      ],
+      cards: [
+        { tag: 'Integrity', title: 'Hash Chaining', desc: 'Each block cryptographically locks the prior block, making history tamper-proof.' },
+        { tag: 'Identity', title: 'Public vs. Private Key', desc: 'Share your public address to receive funds; keep your seed phrase strictly secret.' },
+        { tag: 'Scalability', title: 'Layer 2 Networks', desc: 'Arbitrum, Base, and Solana settle transfers in ~1 second for under €0.02.' }
+      ],
+      takeaway: '<strong>Key takeaway:</strong> Your wallet does not physically “hold” coins inside your phone—it stores the cryptographic keys proving your ownership on the blockchain.'
+    },
+    ticker: [
+      { sym: 'USDC', val: '1 USDC ≈ $1.00 · MiCA', accent: 'text-money' },
+      { sym: 'EURC', val: '1 EURC = €1.00 · Circle', accent: 'text-accent' },
+      { sym: 'BUIDL', val: 'Tokenized Money Market Fund', accent: 'text-gold' },
+      { icon: '🏢', val: 'Fractional Real Estate RWA' },
+      { icon: '📜', val: 'Digital Bonds on-chain' }
+    ]
+  }
+};
+
+// =========================================================================
+// 3. FIRST-OCCURRENCE GLOSSARY LINKIFIER & POPOVER
+// =========================================================================
+let activeTermKey = null;
+
+function linkifyFirstOccurrence(rawHtml, seenSet) {
+  // Build list of pattern -> term mapping sorted by pattern length descending
+  const rules = [];
+  DICTIONARY_TERMS.forEach(t => {
+    const pats = LANG === 'fr' ? t.patternsFr : t.patternsEn;
+    pats.forEach(p => {
+      rules.push({ key: t.key, pattern: p });
+    });
+  });
+  rules.sort((a, b) => b.pattern.length - a.pattern.length);
+
+  // Split HTML into tags and text segments so we never break HTML tags
+  const parts = rawHtml.split(/(<[^>]+>)/g);
+  return parts.map(part => {
+    if (part.startsWith('<')) return part;
+    let text = part;
+    // Use placeholders so newly injected spans aren't re-matched
+    const replacements = [];
+    rules.forEach(rule => {
+      if (seenSet.has(rule.key)) return;
+      const escaped = rule.pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(?<![\\p{L}\\p{N}_])(${escaped})(?![\\p{L}\\p{N}_])`, 'iu');
+      const match = text.match(regex);
+      if (match) {
+        seenSet.add(rule.key);
+        const token = `__GLOSS_${replacements.length}__`;
+        replacements.push({
+          token,
+          html: `<span onclick="openTermPopover('${rule.key}')" class="glossary-term-link" title="${LANG === 'fr' ? 'Cliquer pour voir la définition' : 'Click to view definition'}">${match[1]}</span>`
+        });
+        text = text.replace(regex, token);
+      }
+    });
+    replacements.forEach(rep => {
+      text = text.replace(rep.token, rep.html);
+    });
+    return text;
+  }).join('');
+}
+
+function openTermPopover(key) {
+  const term = DICTIONARY_TERMS.find(t => t.key === key);
+  if (!term) return;
+  activeTermKey = key;
+  document.getElementById('tm-cat').textContent = LANG === 'fr' ? term.catFr : term.catEn;
+  document.getElementById('tm-title').textContent = LANG === 'fr' ? term.termFr : term.termEn;
+  document.getElementById('tm-def').textContent = LANG === 'fr' ? term.defFr : term.defEn;
+  document.getElementById('tm-ex-lbl').textContent = LANG === 'fr' ? 'Exemple :' : 'Example:';
+  document.getElementById('tm-ex').textContent = LANG === 'fr' ? term.exFr : term.exEn;
+  document.getElementById('tm-goto-btn').textContent = LANG === 'fr' ? 'Voir dans le Lexique →' : 'View in Glossary →';
+  document.getElementById('tm-close-btn').textContent = LANG === 'fr' ? 'Fermer' : 'Close';
+  document.getElementById('term-modal-backdrop').classList.remove('hidden');
+}
+
+function closeTermPopover() {
+  document.getElementById('term-modal-backdrop').classList.add('hidden');
+}
+
+function openTermInGlossary() {
+  const term = DICTIONARY_TERMS.find(t => t.key === activeTermKey);
+  closeTermPopover();
+  switchView('glossary');
+  if (term) {
+    const q = LANG === 'fr' ? term.termFr : term.termEn;
+    const inp = document.getElementById('lex-search');
+    if (inp) inp.value = q;
+    onLexSearch(q);
+  }
+}
+
+// =========================================================================
+// 4. VIEW SWITCHING, THEME, LANGUAGE & PROGRESS PERSISTENCE
+// =========================================================================
+function switchView(view) {
+  CURRENT_VIEW = view;
+  ['guide', 'markets', 'news', 'glossary', 'workshop1'].forEach(v => {
+    const sec = document.getElementById(`view-${v}`);
+    if (sec) sec.classList.toggle('hidden', v !== view);
+
+    const dBtn = document.getElementById(`vtab-${v}`);
+    if (dBtn) {
+      dBtn.className = v === view
+        ? 'rounded-full bg-accent px-3 py-1.5 text-xs font-bold text-white transition whitespace-nowrap'
+        : 'rounded-full px-3 py-1.5 text-xs font-bold text-ink-soft hover:text-ink transition whitespace-nowrap';
+    }
+    const mBtn = document.getElementById(`mvtab-${v}`);
+    if (mBtn) {
+      mBtn.className = v === view
+        ? 'shrink-0 rounded-full bg-accent px-3 py-1 text-[11px] font-bold text-white'
+        : 'shrink-0 rounded-full px-3 py-1 text-[11px] font-bold text-ink-soft';
+    }
+  });
+
+  const subBar = document.getElementById('subnav-bar');
+  const topNav = document.getElementById('top-nav');
+  if (view === 'guide' || view === 'workshop1') {
+    subBar.classList.remove('hidden');
+    const links = view === 'guide' ? CONTENT[LANG].guideNav : CONTENT[LANG].w1Nav;
+    topNav.innerHTML = links.map(l => `<a href="#${l.id}" class="shrink-0 rounded-full px-3 py-1 text-xs font-semibold text-ink-soft hover:bg-surface-2 hover:text-ink transition">${l.label}</a>`).join('');
+  } else {
+    subBar.classList.add('hidden');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setLang(lang) {
+  LANG = lang;
+  document.documentElement.lang = lang;
+  document.getElementById('btn-fr').className = lang === 'fr'
+    ? 'rounded-full bg-accent px-2.5 py-1 text-xs font-bold text-white'
+    : 'rounded-full px-2.5 py-1 text-xs font-bold text-ink-soft';
+  document.getElementById('btn-en').className = lang === 'en'
+    ? 'rounded-full bg-accent px-2.5 py-1 text-xs font-bold text-white'
+    : 'rounded-full px-2.5 py-1 text-xs font-bold text-ink-soft';
+  renderAll();
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.classList.toggle('dark');
+  document.getElementById('theme-btn').textContent = isDark ? '☀️' : '🌙';
+}
+
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const max = doc.scrollHeight - doc.clientHeight;
+  const pct = max > 0 ? Math.min(100, Math.round((doc.scrollTop / max) * 100)) : 0;
+  const bar = document.getElementById('scroll-bar');
+  if (bar) bar.style.width = `${pct}%`;
+});
+
+// Progress persistence
+const PROGRESS_KEY = 'taureaux_guide_progress_v2';
+let userProgress = { c1: 0, c2: 0, recap: 0, w1: 0, walletSim: false };
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PROGRESS_KEY) || 'null');
+    if (saved) userProgress = { ...userProgress, ...saved };
+  } catch (e) {}
+}
+
+function saveProgress() {
+  try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(userProgress)); } catch (e) {}
+  updateProgressUI();
+}
+
+function computeProgressPct() {
+  let pts = 0;
+  pts += Math.min(3, userProgress.c1) * 10;
+  pts += Math.min(3, userProgress.c2) * 10;
+  pts += Math.min(4, userProgress.recap) * 7.5;
+  if (userProgress.walletSim) pts += 10;
+  return Math.min(100, Math.round(pts));
+}
+
+function updateProgressUI() {
+  const pct = computeProgressPct();
+  const pill = document.getElementById('progress-pill-txt');
+  if (pill) pill.textContent = LANG === 'fr' ? `Progression : ${pct} %` : `Progress: ${pct}%`;
+  const box = document.getElementById('guide-cert-box');
+  if (!box) return;
+  if (pct >= 70) {
+    box.innerHTML = `
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-money-soft px-3 py-1 text-xs font-extrabold text-money">
+            ✓ ${LANG === 'fr' ? `Niveau Validé (${pct} %)` : `Level Validated (${pct}%)`}
+          </span>
+          <h3 class="text-xl font-extrabold text-ink">
+            ${LANG === 'fr' ? 'Certificat pédagogique — Fondamentaux Crypto' : 'Educational Certificate — Crypto Fundamentals'}
+          </h3>
+          <p class="text-xs sm:text-sm text-ink-soft">
+            ${LANG === 'fr'
+              ? 'Délivré par le Pôle Crypto & Fintech · Les Taureaux du Panthéon (Édition 10 ans · 2017–2027).'
+              : 'Issued by the Crypto & Fintech Division · Les Taureaux du Panthéon (10-Year Edition · 2017–2027).'}
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button onclick="shareGuideUrl()" class="studio-btn-primary rounded-full px-5 py-2.5 text-xs font-bold text-white">
+            ${LANG === 'fr' ? '🔗 Partager le guide' : '🔗 Share the guide'}
+          </button>
+          <button onclick="resetAllProgress()" class="rounded-full border border-line bg-surface-2 px-3.5 py-2.5 text-xs font-semibold text-ink-soft hover:text-ink">
+            ${LANG === 'fr' ? 'Réinitialiser' : 'Reset'}
+          </button>
+        </div>
+      </div>`;
+  } else {
+    box.innerHTML = `
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold-soft px-3 py-1 text-xs font-bold text-gold">
+            🏅 ${LANG === 'fr' ? `Progression : ${pct} % (objectif 70 %)` : `Progress: ${pct}% (target 70%)`}
+          </span>
+          <h3 class="text-lg font-extrabold text-ink">
+            ${LANG === 'fr' ? 'Débloquez votre badge « Niveau Validé — Les Taureaux du Panthéon »' : 'Unlock your “Level Validated — Les Taureaux du Panthéon” badge'}
+          </h3>
+          <p class="text-xs sm:text-sm text-ink-soft">
+            ${LANG === 'fr'
+              ? 'Répondez aux mini-quiz des chapitres 1 & 2, testez le simulateur Wallet & Gas et validez le quiz bilan pour obtenir votre attestation.'
+              : 'Complete Chapter 1 & 2 mini-quizzes, try the Wallet & Gas simulator, and pass the recap quiz to unlock your badge.'}
+          </p>
+        </div>
+        <div class="w-full sm:w-40 shrink-0">
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-surface-2 border border-line">
+            <div class="h-full bg-gradient-to-r from-[#8c7bff] to-[#34d399] transition-all duration-300" style="width:${pct}%"></div>
+          </div>
+        </div>
+      </div>`;
+  }
+}
+
+function resetAllProgress() {
+  userProgress = { c1: 0, c2: 0, recap: 0, w1: 0, walletSim: false };
+  saveProgress();
+  showToast(LANG === 'fr' ? 'Progression réinitialisée' : 'Progress reset');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('studio-toast');
+  const txt = document.getElementById('studio-toast-msg');
+  if (!el || !txt) return;
+  txt.textContent = msg;
+  el.classList.remove('hidden');
+  el.classList.add('flex');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => {
+    el.classList.add('hidden');
+    el.classList.remove('flex');
+  }, 2600);
+}
+
+function shareGuideUrl() {
+  const url = window.location.href;
+  const ta = document.createElement('textarea');
+  ta.value = url;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast(LANG === 'fr' ? 'Lien du Guide copié dans le presse-papiers !' : 'Guide link copied to clipboard!');
+  } catch (e) {
+    showToast(url);
+  }
+  document.body.removeChild(ta);
+}
+
+// =========================================================================
+// 5. CMD+K QUICK SEARCH MODAL
+// =========================================================================
+function normalizeStr(s) {
+  return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function openCmdK() {
+  const bd = document.getElementById('cmdk-backdrop');
+  const inp = document.getElementById('cmdk-input');
+  if (!bd || !inp) return;
+  inp.placeholder = LANG === 'fr'
+    ? 'Rechercher un terme, un chapitre ou un simulateur…'
+    : 'Search a term, chapter, or simulator…';
+  bd.classList.remove('hidden');
+  inp.value = '';
+  renderCmdKResults('');
+  setTimeout(() => inp.focus(), 30);
+}
+
+function closeCmdK() {
+  const bd = document.getElementById('cmdk-backdrop');
+  if (bd) bd.classList.add('hidden');
+}
+
+function renderCmdKResults(query) {
+  const box = document.getElementById('cmdk-results');
+  if (!box) return;
+  const q = normalizeStr(query.trim());
+
+  const navItems = [
+    { tFr: 'Chapitre 1 : Qu’est-ce qu’une cryptomonnaie ?', tEn: 'Chapter 1: What is a cryptocurrency?', sFr: 'Guide · Fondamentaux', sEn: 'Guide · Fundamentals', fn: () => { switchView('guide'); location.hash = '#g-chap1'; } },
+    { tFr: 'Chapitre 2 : Blockchain & Wallet', tEn: 'Chapter 2: Blockchain & Wallet', sFr: 'Guide · Architecture & Sécurité', sEn: 'Guide · Architecture & Security', fn: () => { switchView('guide'); location.hash = '#g-chap2'; } },
+    { tFr: 'Simulateur : Mon 1er Wallet & Frais de réseau (Gas)', tEn: 'Simulator: My 1st Wallet & Network Fees (Gas)', sFr: 'Guide · Comparateur SWIFT / L1 / Layer 2 / Solana', sEn: 'Guide · SWIFT / L1 / Layer 2 / Solana Comparator', fn: () => { switchView('guide'); location.hash = '#g-wallet-sim'; } },
+    { tFr: 'Marchés & Cours en direct (CoinGecko)', tEn: 'Live Crypto Markets Dashboard', sFr: 'Marchés · Convertisseur & Graphique 7j', sEn: 'Markets · Converter & 7d Chart', fn: () => switchView('markets') },
+    { tFr: 'Atelier #1 : Stablecoins & Tokenisation (RWA)', tEn: 'Workshop #1: Stablecoins & Tokenization (RWA)', sFr: 'Atelier · 6 simulateurs interactifs', sEn: 'Workshop · 6 interactive simulators', fn: () => switchView('workshop1') }
+  ];
+
+  const matchedNav = navItems.filter(it => !q || normalizeStr(`${it.tFr} ${it.tEn} ${it.sFr} ${it.sEn}`).includes(q));
+  const matchedTerms = DICTIONARY_TERMS.filter(t => !q || normalizeStr(`${t.termFr} ${t.termEn} ${t.defFr} ${t.defEn}`).includes(q)).slice(0, 8);
+
+  window.__cmdkCache = matchedNav;
+  let html = '';
+  if (matchedNav.length) {
+    html += `<div class="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-gold">${LANG === 'fr' ? 'Chapitres & Simulateurs' : 'Chapters & Simulators'}</div>`;
+    html += matchedNav.map((it, i) => `
+      <button onclick="closeCmdK(); window.__cmdkCache[${i}].fn()" class="w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left hover:bg-surface-2 transition">
+        <div>
+          <div class="text-xs font-bold text-ink">${LANG === 'fr' ? it.tFr : it.tEn}</div>
+          <div class="text-[11px] text-ink-faint">${LANG === 'fr' ? it.sFr : it.sEn}</div>
+        </div>
+        <span class="text-xs font-bold text-accent">↵</span>
+      </button>`).join('');
+  }
+  if (matchedTerms.length) {
+    html += `<div class="mt-1 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-gold">${LANG === 'fr' ? 'Définitions du Lexique' : 'Glossary Definitions'}</div>`;
+    html += matchedTerms.map(t => `
+      <button onclick="closeCmdK(); openTermPopover('${t.key}')" class="w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left hover:bg-surface-2 transition">
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-ink">${LANG === 'fr' ? t.termFr : t.termEn}</div>
+          <div class="text-[11px] text-ink-soft truncate">${LANG === 'fr' ? t.defFr : t.defEn}</div>
+        </div>
+        <span class="shrink-0 rounded-full bg-gold-soft px-2 py-0.5 text-[10px] font-bold text-gold">${LANG === 'fr' ? t.catFr : t.catEn}</span>
+      </button>`).join('');
+  }
+  box.innerHTML = html || `<div class="p-6 text-center text-xs text-ink-soft">${LANG === 'fr' ? 'Aucun résultat.' : 'No results found.'}</div>`;
+}
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    const bd = document.getElementById('cmdk-backdrop');
+    if (bd && !bd.classList.contains('hidden')) closeCmdK();
+    else openCmdK();
+  } else if (e.key === 'Escape') {
+    closeCmdK();
+    closeTermPopover();
+  }
+});
+
+// =========================================================================
+// 6. GUIDE INTERACTIVE SCHEMAS, WALLET SIMULATOR & QUIZZES
+// =========================================================================
+function runLedgerSchema(mode) {
+  const bYou = document.getElementById('gs1-b-you');
+  const bMer = document.getElementById('gs1-b-mer');
+  const bNote = document.getElementById('gs1-bank-note');
+  const cNote = document.getElementById('gs1-cry-note');
+  const nodesBox = document.getElementById('gs1-nodes');
+  const cities = ['Paris', 'Tokyo', 'New York', 'Dakar'];
+
+  if (mode === 'bank') {
+    bYou.textContent = '80 € (-20 €)';
+    bMer.textContent = '520 € (+20 €)';
+    bNote.textContent = LANG === 'fr'
+      ? '✓ Votre banque a mis à jour son registre central unique : votre solde passe à 80 €.'
+      : '✓ Your bank updated its single central ledger: your balance is now €80.';
+    cNote.textContent = LANG === 'fr'
+      ? 'En attente d’une transaction sur le réseau distribué.'
+      : 'Waiting for a transaction on the distributed network.';
+    nodesBox.innerHTML = cities.map(c => `<div class="rounded-lg border border-line bg-surface-solid px-2.5 py-1.5 font-mono-code text-ink-soft">● ${c}: 100 €</div>`).join('');
+  } else {
+    bYou.textContent = '100 €';
+    bMer.textContent = '500 €';
+    bNote.textContent = LANG === 'fr'
+      ? 'Aucun mouvement bancaire : l’opération s’est déroulée directement pair-à-pair.'
+      : 'No bank entry: the transfer settled directly peer-to-peer.';
+    cNote.textContent = LANG === 'fr'
+      ? '✓ Consensus atteint : les 4 nœuds ont simultanément validé et répliqué le nouveau solde (80 €).'
+      : '✓ Consensus reached: all 4 nodes simultaneously validated and replicated the new balance (€80).';
+    nodesBox.innerHTML = cities.map(c => `<div class="rounded-lg border border-emerald-500/40 bg-money-soft px-2.5 py-1.5 font-mono-code font-bold text-money">✓ ${c}: 80 €</div>`).join('');
+  }
+}
+
+function resetLedgerSchema() {
+  document.getElementById('gs1-b-you').textContent = '100 €';
+  document.getElementById('gs1-b-mer').textContent = '500 €';
+  document.getElementById('gs1-bank-note').textContent = LANG === 'fr'
+    ? 'Cliquez sur ① pour simuler un paiement par carte.'
+    : 'Click ① to simulate a card payment.';
+  document.getElementById('gs1-cry-note').textContent = LANG === 'fr'
+    ? 'Cliquez sur ② pour diffuser une transaction à tous les nœuds.'
+    : 'Click ② to broadcast a transaction across all nodes.';
+  document.getElementById('gs1-nodes').innerHTML = ['Paris', 'Tokyo', 'New York', 'Dakar']
+    .map(c => `<div class="rounded-lg border border-line bg-surface-solid px-2.5 py-1.5 font-mono-code text-ink-soft">● ${c}: 100 €</div>`).join('');
+}
+
+let txStepIdx = 0;
+function setTxStep(idx) {
+  txStepIdx = idx;
+  [0, 1, 2].forEach(i => {
+    const b = document.getElementById(`txs-${i}`);
+    if (b) b.className = i === idx
+      ? 'rounded-full bg-accent px-3 py-1 text-xs font-bold text-white'
+      : 'rounded-full border border-line bg-surface-2 px-3 py-1 text-xs font-bold text-ink-soft';
+  });
+  const stepsFr = [
+    '<strong>Étape 1 — Signature cryptographique :</strong> Votre wallet signe l’ordre d’envoi avec votre clé privée (sans jamais la révéler sur le réseau) et le diffuse aux nœuds.',
+    '<strong>Étape 2 — Vérification par les nœuds :</strong> Les validateurs vérifient que votre adresse dispose bien des fonds et que la signature mathématique est authentique.',
+    '<strong>Étape 3 — Inclusion dans un bloc :</strong> La transaction est scellée avec un hash dans le nouveau bloc et répliquée mondialement. Elle devient irréversible.'
+  ];
+  const stepsEn = [
+    '<strong>Step 1 — Cryptographic Signature:</strong> Your wallet signs the transfer order using your private key (without ever exposing it) and broadcasts it to nodes.',
+    '<strong>Step 2 — Node Verification:</strong> Validators verify that your address holds sufficient balance and that the cryptographic signature is valid.',
+    '<strong>Step 3 — Block Sealing:</strong> The transaction is hashed into the new block and replicated globally, becoming irreversible.'
+  ];
+  document.getElementById('txs-body').innerHTML = LANG === 'fr' ? stepsFr[idx] : stepsEn[idx];
+}
+
+// Wallet & Gas Simulator
+let walletKeyMode = 'public';
+let walletSimAmt = 250;
+
+function setWalletKeyView(mode) {
+  walletKeyMode = mode;
+  const pubBtn = document.getElementById('gw-key-pub-btn');
+  const privBtn = document.getElementById('gw-key-priv-btn');
+  const panel = document.getElementById('gw-key-panel');
+  if (!pubBtn || !privBtn || !panel) return;
+
+  if (mode === 'public') {
+    pubBtn.className = 'rounded-full bg-accent px-3 py-1 text-xs font-bold text-white';
+    privBtn.className = 'rounded-full px-3 py-1 text-xs font-bold text-ink-soft';
+    panel.innerHTML = LANG === 'fr'
+      ? `<div class="flex flex-wrap items-center justify-between gap-2 mb-1.5"><span class="font-extrabold text-money">✅ Adresse publique (partageable librement)</span><code class="rounded bg-surface-2 px-2 py-0.5 font-mono-code text-[11px] text-accent">0x71C...89A4</code></div><p class="text-ink-soft">Comparable à votre <strong>IBAN bancaire</strong> : vous pouvez la communiquer pour recevoir des cryptos ou des stablecoins sans aucun risque pour vos fonds.</p>`
+      : `<div class="flex flex-wrap items-center justify-between gap-2 mb-1.5"><span class="font-extrabold text-money">✅ Public Address (safe to share)</span><code class="rounded bg-surface-2 px-2 py-0.5 font-mono-code text-[11px] text-accent">0x71C...89A4</code></div><p class="text-ink-soft">Comparable to your <strong>bank IBAN</strong>: you can share it freely to receive crypto or stablecoins without risking your funds.</p>`;
+  } else {
+    privBtn.className = 'rounded-full bg-danger px-3 py-1 text-xs font-bold text-white';
+    pubBtn.className = 'rounded-full px-3 py-1 text-xs font-bold text-ink-soft';
+    panel.innerHTML = LANG === 'fr'
+      ? `<div class="flex flex-wrap items-center justify-between gap-2 mb-1.5"><span class="font-extrabold text-danger">🚨 Clé privée & Seed phrase (12 mots)</span><code class="rounded bg-danger-soft px-2 py-0.5 font-mono-code text-[11px] text-danger">•••• •••• ••••</code></div><p class="text-ink-soft">C’est la <strong>signature secrète</strong> qui autorise les dépenses. Ne la saisissez jamais sur un site inconnu : quiconque possède ces 12 mots contrôle définitivement le wallet.</p>`
+      : `<div class="flex flex-wrap items-center justify-between gap-2 mb-1.5"><span class="font-extrabold text-danger">🚨 Private Key & Seed Phrase (12 words)</span><code class="rounded bg-danger-soft px-2 py-0.5 font-mono-code text-[11px] text-danger">•••• •••• ••••</code></div><p class="text-ink-soft">This is the <strong>secret signature</strong> authorizing transfers. Never share it or enter it on untrusted sites: anyone with these 12 words controls the wallet permanently.</p>`;
+  }
+}
+
+function updateWalletGasSim(val) {
+  walletSimAmt = Number(val) || 250;
+  if (!userProgress.walletSim) {
+    userProgress.walletSim = true;
+    saveProgress();
+  }
+  const amtEl = document.getElementById('gw-amt-val');
+  if (amtEl) amtEl.textContent = `${walletSimAmt.toLocaleString('fr-FR')} €`;
+
+  const networks = [
+    { name: LANG === 'fr' ? '🏦 Virement bancaire SWIFT' : '🏦 Bank Wire (SWIFT)', badge: LANG === 'fr' ? 'Intermédiaires' : 'Intermediaries', cls: 'bg-surface-solid text-ink-soft', fee: 15.00, time: LANG === 'fr' ? '2 à 5 jours ouvrés' : '2–5 business days' },
+    { name: '⛓️ Ethereum Mainnet (L1)', badge: LANG === 'fr' ? 'Sécurité maximale' : 'Max security', cls: 'bg-gold-soft text-gold', fee: 2.60, time: LANG === 'fr' ? '~15 secondes (24/7)' : '~15 seconds (24/7)' },
+    { name: '⚡ Layer 2 (Arbitrum / Base)', badge: LANG === 'fr' ? 'Recommandé' : 'Recommended', cls: 'bg-money-soft text-money', fee: 0.02, time: LANG === 'fr' ? '~2 secondes (24/7)' : '~2 seconds (24/7)' },
+    { name: '🚀 Solana (USDC / SOL)', badge: LANG === 'fr' ? 'Ultra-rapide' : 'Ultra-fast', cls: 'bg-accent-soft text-accent', fee: 0.005, time: LANG === 'fr' ? '< 1 seconde (24/7)' : '< 1 second (24/7)' }
+  ];
+
+  const grid = document.getElementById('gw-networks-grid');
+  if (!grid) return;
+  grid.innerHTML = networks.map(n => {
+    const net = Math.max(0, walletSimAmt - n.fee);
+    const feeStr = n.fee < 0.05 ? `${n.fee.toFixed(3).replace('.', ',')} €` : `${n.fee.toFixed(2).replace('.', ',')} €`;
+    return `
+      <div class="rounded-2xl border border-line bg-surface-2 p-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <span class="text-xs font-extrabold text-ink">${n.name}</span>
+          <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold ${n.cls}">${n.badge}</span>
+        </div>
+        <div class="flex justify-between text-xs text-ink-soft">
+          <span>${LANG === 'fr' ? 'Frais réseau (Gas) :' : 'Network fee (Gas):'}</span>
+          <strong class="font-mono-code text-ink">${feeStr}</strong>
+        </div>
+        <div class="flex justify-between text-xs text-ink-soft">
+          <span>${LANG === 'fr' ? 'Délai :' : 'Settlement:'}</span>
+          <strong class="text-ink">${n.time}</strong>
+        </div>
+        <div class="pt-1.5 border-t border-line flex justify-between text-xs">
+          <span class="font-semibold text-ink-soft">${LANG === 'fr' ? 'Net reçu :' : 'Net received:'}</span>
+          <strong class="font-mono-code text-money">${net.toFixed(2).replace('.', ',')} €</strong>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// Mini-quizzes & Recap Quiz
+const MINI_QUIZZES = {
+  c1: [
+    { qFr: 'Quelle est la différence entre blockchain et cryptomonnaie ?', qEn: 'What is the difference between blockchain and cryptocurrency?', optsFr: ['Aucune, ce sont des synonymes', 'La blockchain est le registre partagé ; la cryptomonnaie est l’unité de valeur inscrite dessus', 'La blockchain appartient aux banques'], optsEn: ['None, they are synonyms', 'The blockchain is the shared ledger; cryptocurrency is the unit of value recorded on it', 'Blockchains belong to banks'], c: 1 },
+    { qFr: 'Peut-on annuler une transaction validée sur une blockchain ?', qEn: 'Can a confirmed blockchain transaction be reversed?', optsFr: ['Oui, sous 24 heures', 'Non, elle est définitive et irréversible', 'Uniquement le week-end'], optsEn: ['Yes, within 24 hours', 'No, it is final and irreversible', 'Only on weekends'], c: 1 },
+    { qFr: 'Qui valide les transactions sur une blockchain publique ?', qEn: 'Who validates transactions on a public blockchain?', optsFr: ['Une banque centrale unique', 'La majorité des nœuds selon les règles de consensus', 'Un administrateur privé'], optsEn: ['A single central bank', 'The majority of nodes following consensus rules', 'A private administrator'], c: 1 }
+  ],
+  c2: [
+    { qFr: 'Laquelle de ces deux clés pouvez-vous partager pour recevoir des fonds ?', qEn: 'Which key can you safely share to receive funds?', optsFr: ['La clé publique (adresse)', 'La clé privée', 'La seed phrase de 12 mots'], optsEn: ['Your public key (address)', 'Your private key', 'Your 12-word seed phrase'], c: 0 },
+    { qFr: 'Qu’est-ce qui relie chaque bloc au bloc précédent dans une blockchain ?', qEn: 'What links each block to the previous one in a blockchain?', optsFr: ['Un mot de passe bancaire', 'Une empreinte cryptographique appelée hash', 'Un virement SWIFT'], optsEn: ['A bank password', 'A cryptographic fingerprint called a hash', 'A SWIFT wire'], c: 1 },
+    { qFr: 'Quel est l’avantage principal d’un réseau Layer 2 (Arbitrum, Base) ?', qEn: 'What is the main advantage of a Layer 2 network (Arbitrum, Base)?', optsFr: ['Réduire les frais de gas à quelques centimes tout en gardant la sécurité d’Ethereum', 'Supprimer la cryptographie', 'Fermer la nuit'], optsEn: ['Cutting gas fees to pennies while keeping Ethereum security', 'Removing cryptography', 'Closing overnight'], c: 0 }
+  ]
+};
+
+let miniState = { c1: [null, null, null], c2: [null, null, null] };
+
+function renderMiniQuiz(ch) {
+  const box = document.getElementById(`mini-quiz-${ch}`);
+  if (!box) return;
+  const qs = MINI_QUIZZES[ch];
+  const ans = miniState[ch];
+  const score = ans.filter((a, i) => a === qs[i].c).length;
+
+  box.innerHTML = `
+    <div class="flex items-center justify-between gap-2">
+      <h4 class="text-sm font-extrabold text-ink">🎯 ${LANG === 'fr' ? 'Mini-quiz de validation (3 questions)' : 'Validation Mini-Quiz (3 questions)'}</h4>
+      <span class="rounded-full bg-accent-soft px-3 py-0.5 text-xs font-bold text-accent">${score} / 3</span>
+    </div>
+    <div class="space-y-4">
+      ${qs.map((q, qi) => {
+        const opts = LANG === 'fr' ? q.optsFr : q.optsEn;
+        return `
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-ink">${qi + 1}. ${LANG === 'fr' ? q.qFr : q.qEn}</div>
+            <div class="grid gap-1.5">
+              ${opts.map((o, oi) => {
+                let cls = 'border-line bg-surface-2 text-ink-soft hover:border-accent hover:text-ink';
+                if (ans[qi] !== null) {
+                  if (oi === q.c) cls = 'border-emerald-500 bg-money-soft font-bold text-money';
+                  else if (oi === ans[qi]) cls = 'border-rose-500 bg-danger-soft text-danger';
+                }
+                return `<button onclick="answerMiniQuiz('${ch}', ${qi}, ${oi})" class="rounded-xl border px-3.5 py-2 text-left text-xs transition ${cls}">${o}</button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('')}
+    </div>`;
+}
+
+function answerMiniQuiz(ch, qi, oi) {
+  miniState[ch][qi] = oi;
+  const qs = MINI_QUIZZES[ch];
+  const score = miniState[ch].filter((a, i) => a === qs[i].c).length;
+  if (score > userProgress[ch]) {
+    userProgress[ch] = score;
+    saveProgress();
+  }
+  renderMiniQuiz(ch);
+}
+
+// Guide Recap Quiz (4 questions)
+const RECAP_QUESTIONS = [
+  { qFr: 'Comment appelle-t-on le registre numérique partagé sur lequel circulent les cryptomonnaies ?', qEn: 'What is the shared digital ledger on which cryptocurrencies circulate called?', optsFr: ['Un livre SWIFT', 'Une blockchain', 'Un fichier Excel privé'], optsEn: ['A SWIFT ledger', 'A blockchain', 'A private spreadsheet'], c: 1 },
+  { qFr: 'Que se passe-t-il si vous perdez votre seed phrase et votre wallet ?', qEn: 'What happens if you lose both your seed phrase and your wallet?', optsFr: ['La banque centrale vous envoie un nouveau code', 'L’accès aux fonds est définitivement perdu', 'Le réseau annule vos transactions'], optsEn: ['The central bank sends a new code', 'Access to funds is permanently lost', 'The network reverses your transfers'], c: 1 },
+  { qFr: 'Quel stablecoin européen est arrimé 1:1 à l’euro et conforme à MiCA ?', qEn: 'Which European stablecoin is pegged 1:1 to the euro and MiCA-compliant?', optsFr: ['EURC', 'Bitcoin', 'Terra UST'], optsEn: ['EURC', 'Bitcoin', 'Terra UST'], c: 0 },
+  { qFr: 'Quel est le rôle principal d’un Layer 2 comme Arbitrum ou Base ?', qEn: 'What is the primary role of a Layer 2 like Arbitrum or Base?', optsFr: ['Accélérer les transactions et réduire fortement les frais de gas', 'Imprimer des billets en euros', 'Bloquer les clés publiques'], optsEn: ['Speed up transactions and drastically reduce gas fees', 'Print euro banknotes', 'Block public keys'], c: 0 }
+];
+let recapAnswers = [null, null, null, null];
+
+function renderRecapQuiz() {
+  const box = document.getElementById('guide-quiz-card');
+  if (!box) return;
+  const score = recapAnswers.filter((a, i) => a === RECAP_QUESTIONS[i].c).length;
+  box.innerHTML = `
+    <div class="flex items-center justify-between gap-2 mb-5">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-accent">${LANG === 'fr' ? '4 questions · Score enregistré' : '4 questions · Saved score'}</span>
+      <span class="rounded-full border border-gold/40 bg-gold-soft px-3.5 py-1 text-xs font-extrabold text-gold">${score} / 4</span>
+    </div>
+    <div class="space-y-5">
+      ${RECAP_QUESTIONS.map((q, qi) => {
+        const opts = LANG === 'fr' ? q.optsFr : q.optsEn;
+        return `
+          <div class="space-y-2">
+            <div class="text-sm font-bold text-ink">${qi + 1}. ${LANG === 'fr' ? q.qFr : q.qEn}</div>
+            <div class="grid gap-2 sm:grid-cols-3">
+              ${opts.map((o, oi) => {
+                let cls = 'border-line bg-surface-2 text-ink-soft hover:border-accent hover:text-ink';
+                if (recapAnswers[qi] !== null) {
+                  if (oi === q.c) cls = 'border-emerald-500 bg-money-soft font-bold text-money';
+                  else if (oi === recapAnswers[qi]) cls = 'border-rose-500 bg-danger-soft text-danger';
+                }
+                return `<button onclick="answerRecapQuiz(${qi}, ${oi})" class="rounded-2xl border p-3 text-left text-xs transition ${cls}">${o}</button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('')}
+    </div>`;
+}
+
+function answerRecapQuiz(qi, oi) {
+  recapAnswers[qi] = oi;
+  const score = recapAnswers.filter((a, i) => a === RECAP_QUESTIONS[i].c).length;
+  if (score > userProgress.recap) {
+    userProgress.recap = score;
+    saveProgress();
+  }
+  renderRecapQuiz();
+}
+
+// =========================================================================
+// 7. LIVE MARKETS (COINGECKO) & CONTINUOUS TICKER
+// =========================================================================
+let selectedMarketSym = 'BTC';
+let marketFilter = 'all';
+
+function formatPriceEur(val) {
+  if (val >= 100) return `${val.toLocaleString('fr-FR', { maximumFractionDigits: 0 })} €`;
+  if (val >= 1) return `${val.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+  return `${val.toLocaleString('fr-FR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} €`;
+}
+
+async function fetchLiveMarkets(manual) {
+  const icon = document.getElementById('mkt-refresh-icon');
+  if (icon && manual) icon.classList.add('animate-spin');
+  try {
+    const ids = MARKET_ASSETS.map(a => a.id).join(',');
+    const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=eur,usd&include_24hr_change=true`);
+    if (res.ok) {
+      const data = await res.json();
+      MARKET_ASSETS.forEach(a => {
+        if (data[a.id]) {
+          a.eur = data[a.id].eur ?? a.eur;
+          a.usd = data[a.id].usd ?? a.usd;
+          const chg = data[a.id].eur_24h_change;
+          if (typeof chg === 'number') {
+            a.pos = chg >= 0;
+            a.chg = `${chg >= 0 ? '+' : ''}${chg.toFixed(2).replace('.', ',')} %`;
+          }
+          a.series = [...a.series.slice(1), a.eur];
+        }
+      });
+      const st = document.getElementById('mkt-live-status');
+      if (st) st.textContent = LANG === 'fr' ? 'En direct · API CoinGecko (auto 60s)' : 'Live · CoinGecko API (auto 60s)';
+    }
+  } catch (e) {
+    const st = document.getElementById('mkt-live-status');
+    if (st) st.textContent = LANG === 'fr' ? 'Cours de référence (mode hors-ligne)' : 'Reference prices (offline mode)';
+  } finally {
+    if (icon) icon.classList.remove('animate-spin');
+    const upd = document.getElementById('mkt-updated');
+    if (upd) {
+      const now = new Date();
+      upd.textContent = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+    }
+    renderMarkets();
+    renderTicker();
+  }
+}
+
+function renderMarkets() {
+  const asset = MARKET_ASSETS.find(a => a.sym === selectedMarketSym) || MARKET_ASSETS[0];
+  const sel = document.getElementById('conv-asset-select');
+  if (sel) {
+    sel.innerHTML = MARKET_ASSETS.map(a => `<option value="${a.sym}" ${a.sym === selectedMarketSym ? 'selected' : ''}>${a.name} (${a.sym})</option>`).join('');
+  }
+  syncConverter('eur');
+
+  document.getElementById('chart-cat-badge').textContent = LANG === 'fr' ? asset.catFr : asset.catEn;
+  document.getElementById('chart-asset-title').textContent = `${asset.name} (${asset.sym})`;
+  document.getElementById('chart-asset-price').textContent = formatPriceEur(asset.eur);
+  const chgEl = document.getElementById('chart-asset-chg');
+  chgEl.textContent = `${asset.chg} (24h)`;
+  chgEl.className = `font-mono-code text-xs font-bold ${asset.pos ? 'text-money' : 'text-danger'}`;
+  document.getElementById('chart-asset-note').textContent = LANG === 'fr' ? asset.noteFr : asset.noteEn;
+
+  // Render SVG Sparkline
+  const vals = asset.series;
+  const min = Math.min(...vals);
+  const max = Math.max(...vals);
+  const span = max - min || 1;
+  const w = 520, h = 130, pad = 12;
+  const pts = vals.map((v, i) => {
+    const x = pad + (i / (vals.length - 1)) * (w - pad * 2);
+    const y = h - pad - ((v - min) / span) * (h - pad * 2);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  const strokeColor = asset.pos ? '#34d399' : '#fb7185';
+  document.getElementById('market-svg-container').innerHTML = `
+    <svg viewBox="0 0 ${w} ${h}" class="w-full h-32">
+      <polyline fill="none" stroke="${strokeColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+    </svg>`;
+
+  const tbody = document.getElementById('markets-tbody');
+  const filtered = MARKET_ASSETS.filter(a => marketFilter === 'all' || a.cat === marketFilter);
+  tbody.innerHTML = filtered.map(a => `
+    <tr onclick="selectMarketAsset('${a.sym}')" class="cursor-pointer transition ${a.sym === selectedMarketSym ? 'bg-accent-soft' : 'hover:bg-surface-2/70'}">
+      <td class="px-5 py-3.5 font-extrabold text-ink">${a.name} <span class="ml-1 font-mono-code text-xs text-accent">${a.sym}</span></td>
+      <td class="px-5 py-3.5 text-ink-soft">${LANG === 'fr' ? a.catFr : a.catEn}</td>
+      <td class="px-5 py-3.5 text-right font-mono-code font-bold text-ink">${formatPriceEur(a.eur)}</td>
+      <td class="px-5 py-3.5 text-right font-mono-code text-ink-soft hidden sm:table-cell">${a.usd.toLocaleString('en-US', { maximumFractionDigits: 2 })} $</td>
+      <td class="px-5 py-3.5 text-right font-mono-code font-bold ${a.pos ? 'text-money' : 'text-danger'}">${a.chg}</td>
+      <td class="px-5 py-3.5 text-right font-mono-code text-ink-faint hidden md:table-cell">${a.cap}</td>
+    </tr>`).join('');
+}
+
+function selectMarketAsset(sym) {
+  selectedMarketSym = sym;
+  renderMarkets();
+}
+
+function setMarketFilter(f) {
+  marketFilter = f;
+  ['all', 'l1', 'stable'].forEach(k => {
+    const b = document.getElementById(`mf-${k}`);
+    if (b) b.className = k === f
+      ? 'rounded-full bg-accent px-3 py-1 text-xs font-bold text-white'
+      : 'rounded-full border border-line bg-surface-2 px-3 py-1 text-xs font-bold text-ink-soft';
+  });
+  renderMarkets();
+}
+
+function onConverterAssetChange(sym) {
+  selectedMarketSym = sym;
+  renderMarkets();
+}
+
+function syncConverter(source) {
+  const asset = MARKET_ASSETS.find(a => a.sym === selectedMarketSym) || MARKET_ASSETS[0];
+  const eurInp = document.getElementById('conv-eur-input');
+  const cryInp = document.getElementById('conv-crypto-input');
+  const info = document.getElementById('conv-rate-info');
+  if (!eurInp || !cryInp) return;
+
+  if (source === 'eur') {
+    const eur = parseFloat(eurInp.value) || 0;
+    const qty = asset.eur > 0 ? eur / asset.eur : 0;
+    cryInp.value = qty >= 1 ? qty.toFixed(4) : qty.toFixed(6);
+  } else {
+    const qty = parseFloat(cryInp.value) || 0;
+    eurInp.value = (qty * asset.eur).toFixed(2);
+  }
+  if (info) info.textContent = `1 ${asset.sym} = ${formatPriceEur(asset.eur)}`;
+}
+
+function renderTicker() {
+  const track = document.getElementById('rwa-ticker-track');
+  if (!track) return;
+  const liveCoins = MARKET_ASSETS.map(a => {
+    const chgColor = a.pos ? 'text-emerald-400' : 'text-rose-400';
+    return `<button onclick="openAssetFromTicker('${a.sym}')" class="inline-flex shrink-0 items-center gap-2 rounded-full border border-studio-line bg-surface px-3.5 py-1.5 text-xs hover:border-accent transition cursor-pointer">
+      <span class="font-extrabold text-accent">${a.sym}</span>
+      <span class="font-mono-code font-bold text-ink">${formatPriceEur(a.eur)}</span>
+      <span class="font-mono-code font-bold ${chgColor}">${a.chg}</span>
+    </button>`;
+  });
+  const extraRwa = CONTENT[LANG].ticker.map(it => {
+    const badge = it.sym ? `<span class="font-extrabold ${it.accent}">${it.sym}</span>` : `<span>${it.icon}</span>`;
+    return `<button onclick="switchView('workshop1')" class="inline-flex shrink-0 items-center gap-2 rounded-full border border-studio-line bg-surface px-3.5 py-1.5 text-xs hover:border-gold transition cursor-pointer">
+      ${badge}
+      <span class="font-medium text-ink-soft">${it.val}</span>
+    </button>`;
+  });
+  const groupHtml = [...liveCoins, ...extraRwa].join('');
+  track.innerHTML = groupHtml + groupHtml;
+}
+
+function openAssetFromTicker(sym) {
+  selectedMarketSym = sym;
+  switchView('markets');
+  renderMarkets();
+}
+
+// =========================================================================
+// 8. NEWS VIEW
+// =========================================================================
+let newsFilter = 'all';
+function setNewsFilter(f) {
+  newsFilter = f;
+  ['all', 'mica', 'stablecoins', 'market'].forEach(k => {
+    const b = document.getElementById(`nf-${k}`);
+    if (b) b.className = k === f
+      ? 'rounded-full bg-accent px-3.5 py-1.5 text-xs font-bold text-white'
+      : 'rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink-soft';
+  });
+  renderNews();
+}
+
+function renderNews() {
+  const grid = document.getElementById('news-grid');
+  if (!grid) return;
+  const items = NEWS_ITEMS.filter(n => newsFilter === 'all' || n.cat === newsFilter);
+  grid.innerHTML = items.map(n => `
+    <article class="studio-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="rounded-full border border-gold/40 bg-gold-soft px-3 py-0.5 text-[11px] font-bold text-gold">${LANG === 'fr' ? n.tagFr : n.tagEn}</span>
+          <span class="text-[11px] font-mono-code text-ink-faint">${LANG === 'fr' ? n.dateFr : n.dateEn}</span>
+        </div>
+        <h3 class="text-lg font-extrabold text-ink leading-snug">${LANG === 'fr' ? n.titleFr : n.titleEn}</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-ink-soft">${LANG === 'fr' ? n.descFr : n.descEn}</p>
+      </div>
+      <div class="pt-2 border-t border-line">
+        <button onclick="switchView('${n.linkView}')" class="text-xs font-bold text-accent hover:underline">${LANG === 'fr' ? n.linkFr : n.linkEn}</button>
+      </div>
+    </article>`).join('');
+}
+
+// =========================================================================
+// 9. GLOSSARY (LEXIQUE 30 TERMES + RECHERCHE + INDEX A-Z)
+// =========================================================================
+let lexSearch = '';
+let lexCat = 'all';
+let lexLetter = 'ALL';
+
+function onLexSearch(val) {
+  lexSearch = val;
+  renderGlossary();
+}
+function setLexCat(cat) {
+  lexCat = cat;
+  ['all', 'core', 'security', 'stable', 'market'].forEach(k => {
+    const b = document.getElementById(`lc-${k}`);
+    if (b) b.className = k === cat
+      ? 'rounded-full bg-accent px-3.5 py-1.5 text-xs font-bold text-white'
+      : 'rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink-soft';
+  });
+  renderGlossary();
+}
+function setLexLetter(ltr) {
+  lexLetter = ltr;
+  renderGlossary();
+}
+function resetLexFilters() {
+  lexSearch = '';
+  lexCat = 'all';
+  lexLetter = 'ALL';
+  const inp = document.getElementById('lex-search');
+  if (inp) inp.value = '';
+  setLexCat('all');
+}
+
+function renderGlossary() {
+  const q = normalizeStr(lexSearch.trim());
+  const sorted = [...DICTIONARY_TERMS].sort((a, b) => (LANG === 'fr' ? a.termFr : a.termEn).localeCompare(LANG === 'fr' ? b.termFr : b.termEn, LANG));
+  const letters = new Set(sorted.map(t => normalizeStr((LANG === 'fr' ? t.termFr : t.termEn)[0]).toUpperCase()));
+
+  const azBar = document.getElementById('lex-az-bar');
+  if (azBar) {
+    azBar.innerHTML = [`<button onclick="setLexLetter('ALL')" class="rounded-lg px-2.5 py-1 text-xs font-extrabold ${lexLetter === 'ALL' ? 'bg-accent text-white' : 'text-ink-soft hover:bg-surface-2'}">${LANG === 'fr' ? 'Tous' : 'All'}</button>`]
+      .concat([...letters].sort().map(l => `<button onclick="setLexLetter('${l}')" class="rounded-lg px-2.5 py-1 text-xs font-extrabold ${lexLetter === l ? 'bg-accent text-white' : 'text-ink-soft hover:bg-surface-2'}">${l}</button>`))
+      .join('');
+  }
+
+  const filtered = sorted.filter(t => {
+    if (lexCat !== 'all' && t.cat !== lexCat) return false;
+    const term = LANG === 'fr' ? t.termFr : t.termEn;
+    const def = LANG === 'fr' ? t.defFr : t.defEn;
+    const ex = LANG === 'fr' ? t.exFr : t.exEn;
+    if (lexLetter !== 'ALL' && normalizeStr(term[0]).toUpperCase() !== lexLetter) return false;
+    if (q && !normalizeStr(`${term} ${def} ${ex}`).includes(q)) return false;
+    return true;
+  });
+
+  document.getElementById('lex-count').textContent = LANG === 'fr' ? `${filtered.length} termes` : `${filtered.length} terms`;
+  document.getElementById('lex-grid').innerHTML = filtered.map(t => `
+    <article class="studio-card rounded-3xl p-5 flex flex-col justify-between space-y-3">
+      <div class="space-y-2">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="text-base font-extrabold text-ink">${LANG === 'fr' ? t.termFr : t.termEn}</h3>
+          <span class="shrink-0 rounded-full border border-gold/40 bg-gold-soft px-2 py-0.5 text-[10px] font-bold text-gold">${LANG === 'fr' ? t.catFr : t.catEn}</span>
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed text-ink-soft">${LANG === 'fr' ? t.defFr : t.defEn}</p>
+      </div>
+      <div class="rounded-xl bg-surface-2 p-3 text-xs text-ink">
+        <strong class="text-gold">${LANG === 'fr' ? 'Exemple :' : 'Example:'}</strong> ${LANG === 'fr' ? t.exFr : t.exEn}
+      </div>
+    </article>`).join('');
+}
+
+// =========================================================================
+// 10. WORKSHOP #1 (6 CHAPTERS + 6 SIMULATORS + QUIZ)
+// =========================================================================
+let sim1TxCount = 4;
+let sim1Tampered = false;
+function renderSim1Nodes() {
+  const box = document.getElementById('w1s1-nodes');
+  if (!box) return;
+  box.innerHTML = [1, 2, 3, 4, 5].map(n => {
+    const bad = sim1Tampered && n === 3;
+    return `<div class="rounded-2xl border p-3 text-center ${bad ? 'border-rose-500 bg-danger-soft shake' : 'border-emerald-500/40 bg-money-soft'}">
+      <div class="text-xs font-extrabold text-ink">Nœud #${n}</div>
+      <div class="mt-1 font-mono-code text-[11px] font-bold ${bad ? 'text-danger' : 'text-money'}">${bad ? 'Bloc #42 (Faux)' : `Bloc #${40 + sim1TxCount}`}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('w1s1-status').textContent = sim1Tampered
+    ? (LANG === 'fr' ? '⚠️ Le Nœud #3 tente d’altérer le registre : les 4 autres nœuds majoritaires rejettent immédiatement sa version.' : '⚠️ Node #3 tried to alter the ledger: the 4 majority nodes immediately reject its version.')
+    : (LANG === 'fr' ? `✓ Consensus unanime sur le Bloc #${40 + sim1TxCount} à travers les 5 nœuds.` : `✓ Unanimous consensus on Block #${40 + sim1TxCount} across all 5 nodes.`);
+}
+function sim1AddTx() { sim1Tampered = false; sim1TxCount++; renderSim1Nodes(); }
+function sim1Tamper() { sim1Tampered = true; renderSim1Nodes(); }
+
+let sim2Reserve = 1000;
+function sim2Mint(amt) {
+  sim2Reserve += amt;
+  updateSim2UI(LANG === 'fr' ? `✓ +${amt} € déposés en réserve bancaire → ${amt} EURC créés (mint).` : `✓ +€${amt} deposited in bank reserve → ${amt} EURC minted.`);
+}
+function sim2Burn(amt) {
+  if (sim2Reserve < amt) return;
+  sim2Reserve -= amt;
+  updateSim2UI(LANG === 'fr' ? `✓ ${amt} EURC détruits (burn) → ${amt} € remboursés par virement.` : `✓ ${amt} EURC burned → €${amt} wired back.`);
+}
+function updateSim2UI(msg) {
+  document.getElementById('w1s2-res-val').textContent = `${sim2Reserve.toLocaleString('fr-FR')} €`;
+  document.getElementById('w1s2-sup-val').textContent = `${sim2Reserve.toLocaleString('fr-FR')} EURC`;
+  document.getElementById('w1s2-log').textContent = msg;
+}
+
+function setFamTab(tab) {
+  ['fiat', 'crypto', 'algo'].forEach(k => {
+    const b = document.getElementById(`fam-tab-${k}`);
+    if (b) b.className = k === tab
+      ? 'rounded-full bg-accent px-3.5 py-1.5 text-xs font-bold text-white'
+      : 'rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-xs font-bold text-ink-soft';
+  });
+  const panelsFr = {
+    fiat: '<strong>1. Adossés aux devises (Fiat-backed — ex. USDC, EURC) :</strong> Chaque jeton est garanti 1:1 par des liquidités bancaires et bons du Trésor à très court terme audités régulièrement.',
+    crypto: '<strong>2. Crypto-collatéralisés (ex. DAI, USDS) :</strong> Pour émettre 100 $ de stablecoins, l’utilisateur verrouille au moins 150 $ d’ETH dans un smart contract (surcollatéralisation) pour absorber la volatilité.',
+    algo: '<strong>3. Algorithmiques (ex. Terra UST en 2022) :</strong> Aucune réserve réelle : un algorithme tente de maintenir le peg par arbitrage avec un second jeton. Très risqué et interdit par MiCA en Europe.'
+  };
+  const panelsEn = {
+    fiat: '<strong>1. Fiat-backed (e.g., USDC, EURC):</strong> Each token is backed 1:1 by audited bank cash and short-term Treasury bills.',
+    crypto: '<strong>2. Crypto-collateralized (e.g., DAI, USDS):</strong> To mint $100 of stablecoins, users lock at least $150 of ETH in a smart contract (over-collateralization) to absorb volatility.',
+    algo: '<strong>3. Algorithmic (e.g., Terra UST in 2022):</strong> Zero real reserves: an algorithm tries to maintain the peg via arbitrage with a sister token. Highly fragile and banned under EU MiCA.'
+  };
+  document.getElementById('fam-panel').innerHTML = LANG === 'fr' ? panelsFr[tab] : panelsEn[tab];
+}
+
+function runTransferRace() {
+  const scBar = document.getElementById('race-sc-bar');
+  const bkBar = document.getElementById('race-bk-bar');
+  const scLbl = document.getElementById('race-sc-lbl');
+  const bkLbl = document.getElementById('race-bk-lbl');
+  scBar.style.width = '0%';
+  bkBar.style.width = '0%';
+  setTimeout(() => {
+    scBar.style.width = '100%';
+    scLbl.textContent = LANG === 'fr' ? 'Arrivé en 4 sec (Frais : 0,02 €)' : 'Arrived in 4s (Fee: €0.02)';
+    bkBar.style.width = '28%';
+    bkLbl.textContent = LANG === 'fr' ? 'Bloqué le week-end (Frais : 18 €)' : 'Held over weekend (Fee: €18)';
+  }, 80);
+  setTimeout(() => {
+    bkBar.style.width = '100%';
+    bkLbl.textContent = LANG === 'fr' ? 'Arrivé mardi (+4 jours · Frais : 18 €)' : 'Arrived Tuesday (+4 days · Fee: €18)';
+  }, 1500);
+}
+
+function updateRwaSim(val) {
+  const inv = Number(val) || 500;
+  const parts = inv / 100;
+  const share = (inv / 1000000) * 100;
+  const rent = inv * 0.048;
+  document.getElementById('w1s5-inv').textContent = `${inv.toLocaleString('fr-FR')} € (${parts} ${LANG === 'fr' ? 'parts' : 'shares'})`;
+  document.getElementById('w1s5-v1').textContent = `${share.toFixed(2).replace('.', ',')} %`;
+  document.getElementById('w1s5-v2').textContent = `${rent.toFixed(2).replace('.', ',')} €`;
+}
+
+function runDepegSim(type) {
+  const out = document.getElementById('w1s6-out');
+  if (type === 'mica') {
+    out.innerHTML = LANG === 'fr'
+      ? '<strong class="text-money">✅ Émetteur agréé MiCA :</strong> Les réserves sont cantonnées chez des banques dépositaires distinctes et composées de liquidités immédiates. Même en cas de retraits massifs, le remboursement à 1,00 € est honoré.'
+      : '<strong class="text-money">✅ MiCA-Authorized Issuer:</strong> Reserves are ring-fenced at regulated custodians in immediate cash & T-bills. Even during heavy redemptions, €1.00 parity holds.';
+  } else {
+    out.innerHTML = LANG === 'fr'
+      ? '<strong class="text-danger">⚠️ Réserves opaques ou illiquides :</strong> Si l’émetteur a placé les fonds dans des actifs risqués, la panique provoque un <strong>depeg</strong> (le jeton chute à 0,85 € sur les marchés secondaires).'
+      : '<strong class="text-danger">⚠️ Opaque or Illiquid Reserves:</strong> If reserves are locked in risky assets, withdrawal panic triggers a <strong>depeg</strong> (the token drops to €0.85 on secondary markets).';
+  }
+}
+
+const W1_QUIZ = [
+  { qFr: 'Que signifie « Mint » pour un stablecoin ?', qEn: 'What does “Mint” mean for a stablecoin?', optsFr: ['Créer de nouveaux jetons contre un dépôt en réserve', 'Supprimer des jetons', 'Fermer un wallet'], optsEn: ['Creating new tokens against a reserve deposit', 'Destroying tokens', 'Closing a wallet'], c: 0 },
+  { qFr: 'Pourquoi un stablecoin comme DAI exige-t-il une surcollatéralisation (> 150 %) ?', qEn: 'Why does a stablecoin like DAI require over-collateralization (>150%)?', optsFr: ['Pour absorber la volatilité des cryptos déposées en garantie', 'Parce que la loi interdit 100 %', 'Pour ralentir le réseau'], optsEn: ['To absorb price volatility of the crypto locked as collateral', 'Because 100% is illegal', 'To slow down the network'], c: 0 },
+  { qFr: 'Quel règlement européen encadre les émetteurs de stablecoins ?', qEn: 'Which European regulation governs stablecoin issuers?', optsFr: ['MiCA', 'RGPD', 'Bâle I'], optsEn: ['MiCA', 'GDPR', 'Basel I'], c: 0 }
+];
+let w1QuizAns = [null, null, null];
+
+function renderW1Quiz() {
+  const box = document.getElementById('w1-quiz-card');
+  if (!box) return;
+  const score = w1QuizAns.filter((a, i) => a === W1_QUIZ[i].c).length;
+  box.innerHTML = `
+    <div class="flex items-center justify-between mb-4">
+      <span class="text-xs font-bold uppercase text-accent">${LANG === 'fr' ? '3 questions de synthèse' : '3 summary questions'}</span>
+      <span class="rounded-full bg-gold-soft px-3 py-0.5 text-xs font-extrabold text-gold">${score} / 3</span>
+    </div>
+    <div class="space-y-4">
+      ${W1_QUIZ.map((q, qi) => {
+        const opts = LANG === 'fr' ? q.optsFr : q.optsEn;
+        return `<div class="space-y-2">
+          <div class="text-xs sm:text-sm font-bold text-ink">${qi + 1}. ${LANG === 'fr' ? q.qFr : q.qEn}</div>
+          <div class="grid gap-1.5">
+            ${opts.map((o, oi) => {
+              let cls = 'border-line bg-surface-2 text-ink-soft hover:border-accent';
+              if (w1QuizAns[qi] !== null) {
+                if (oi === q.c) cls = 'border-emerald-500 bg-money-soft font-bold text-money';
+                else if (oi === w1QuizAns[qi]) cls = 'border-rose-500 bg-danger-soft text-danger';
+              }
+              return `<button onclick="w1QuizAns[${qi}]=${oi}; renderW1Quiz()" class="rounded-xl border px-3.5 py-2 text-left text-xs transition ${cls}">${o}</button>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+
+function renderWorkshop1Prose() {
+  const seen = new Set();
+  const c1Text = LANG === 'fr'
+    ? ['Une <strong>blockchain</strong> fonctionne comme un grand livre comptable partagé entre de nombreux <strong>nœuds</strong>. Grâce aux règles de <strong>consensus</strong>, aucune entité ne peut falsifier seule l’historique des transactions.']
+    : ['A <strong>blockchain</strong> acts as a shared ledger replicated across many <strong>nodes</strong>. Through <strong>consensus</strong> rules, no single entity can unilaterally falsify transaction history.'];
+  const c2Text = LANG === 'fr'
+    ? ['Un <strong>stablecoin</strong> maintient son <strong>arrimage (peg)</strong> grâce à une <strong>réserve 1:1</strong> en euros ou dollars. Lors d’un dépôt, l’émetteur procède au <strong>mint</strong> des jetons ; lors d’un retrait, au <strong>burn</strong>.']
+    : ['A <strong>stablecoin</strong> maintains its <strong>peg</strong> via a <strong>1:1 reserve</strong> in euros or dollars. On deposit, the issuer <strong>mints</strong> tokens; on redemption, it <strong>burns</strong> them.'];
+  const c3Text = LANG === 'fr'
+    ? ['Il existe trois grandes architectures : les stablecoins adossés à une <strong>monnaie fiduciaire (fiat)</strong>, les modèles <strong>crypto-collatéralisés</strong> pilotés par <strong>smart contract</strong>, et les modèles algorithmiques.']
+    : ['Three main designs exist: <strong>fiat</strong>-backed stablecoins, <strong>crypto-collateralized</strong> models governed by a <strong>smart contract</strong>, and algorithmic models.'];
+  const c4Text = LANG === 'fr'
+    ? ['Contrairement aux virements bancaires traditionnels fermés le week-end, un stablecoin circule 24 h/24 avec des <strong>frais de réseau (gas)</strong> minimes sur un réseau <strong>Layer 2</strong>.']
+    : ['Unlike legacy bank wires closed on weekends, a stablecoin settles 24/7 with tiny <strong>network fees (gas)</strong> on a <strong>Layer 2</strong> network.'];
+  const c5Text = LANG === 'fr'
+    ? ['La <strong>tokenisation</strong> consiste à émettre des parts d’un actif réel (immeuble détenu via une <strong>SPV</strong>, obligation ou fonds monétaire) sur blockchain avec une meilleure <strong>liquidité</strong>.']
+    : ['<strong>Tokenization</strong> means issuing fractional shares of a real-world asset (a building held via an <strong>SPV</strong>, bond, or money market fund) on-chain with improved <strong>liquidity</strong>.'];
+  const c6Text = LANG === 'fr'
+    ? ['Si les réserves manquent de liquidité, un stablecoin peut subir un <strong>depeg</strong>. En Europe, le règlement <strong>MiCA</strong> impose désormais un agrément strict et une transparence totale.']
+    : ['If reserves lack liquidity, a stablecoin can suffer a <strong>depeg</strong>. In Europe, the <strong>MiCA</strong> regulation enforces strict licensing and full reserve transparency.'];
+
+  document.getElementById('w1c1-p').innerHTML = c1Text.map(p => `<p>${linkifyFirstOccurrence(p, seen)}</p>`).join('');
+  document.getElementById('w1c2-p').innerHTML = c2Text.map(p => `<p>${linkifyFirstOccurrence(p, seen)}</p>`).join('');
+  document.getElementById('w1c3-p').innerHTML = c3Text.map(p => `<p>${linkifyFirstOccurrence(p, seen)}</p>`).join('');
+  document.getElementById('w1c4-p').innerHTML = c4Text.map(p => `<p>${linkifyFirstOccurrence(p, seen)}</p>`).join('');
+  document.getElementById('w1c5-p').innerHTML = c5Text.map(p => `<p>${linkifyFirstOccurrence(p, seen)}</p>`).join('');
+  document.getElementById('w1c6-p').innerHTML = c6Text.map(p => `<p>${linkifyFirstOccurrence(p, seen)}</p>`).join('');
+}
+
+// =========================================================================
+// 11. MASTER RENDER FUNCTION & BOOT
+// =========================================================================
+function renderAll() {
+  const c = CONTENT[LANG];
+  document.getElementById('brand-title').textContent = c.brandTitle;
+  document.getElementById('brand-sub').textContent = c.brandSub;
+
+  const assoDescText = LANG === 'fr'
+    ? "Association étudiante de finance de l'Université Paris 1 Panthéon-Sorbonne."
+    : "Student finance association at Université Paris 1 Panthéon-Sorbonne.";
+  const assoDescEl = document.getElementById('asso-desc');
+  if (assoDescEl) assoDescEl.textContent = assoDescText;
+  const footerAssoEl = document.getElementById('footer-asso-sub');
+  if (footerAssoEl) footerAssoEl.textContent = assoDescText;
+  const assoShareEl = document.getElementById('asso-share-lbl');
+  if (assoShareEl) assoShareEl.textContent = LANG === 'fr' ? 'Partager le guide' : 'Share the guide';
+
+  ['guide', 'markets', 'news', 'glossary', 'workshop1'].forEach(v => {
+    const db = document.getElementById(`vtab-${v}`);
+    const mb = document.getElementById(`mvtab-${v}`);
+    if (db) db.textContent = c.tabs[v];
+    if (mb) mb.textContent = c.tabs[v];
+  });
+
+  // Hero Guide
+  document.querySelector('#g-eyebrow span:last-child').textContent = c.gHero.eyebrow;
+  document.getElementById('g-t1').textContent = c.gHero.t1;
+  document.getElementById('g-t2').textContent = c.gHero.t2;
+  document.getElementById('g-lead').textContent = c.gHero.lead;
+  document.getElementById('g-cta').textContent = c.gHero.cta;
+  document.getElementById('g-cta-quiz').textContent = c.gHero.ctaQuiz;
+  document.getElementById('g-cta-w1').textContent = c.gHero.ctaW1;
+  document.getElementById('g-stat-1').textContent = c.gHero.s1;
+  document.getElementById('g-stat-2').textContent = c.gHero.s2;
+  document.getElementById('g-stat-3').textContent = c.gHero.s3;
+
+  // Chapter 1 with first-occurrence glossary linkification
+  const gc1Seen = new Set();
+  document.getElementById('gc1-kicker').textContent = c.gc1.kicker;
+  document.getElementById('gc1-title').textContent = c.gc1.title;
+  document.getElementById('gc1-intro').innerHTML = linkifyFirstOccurrence(c.gc1.intro, gc1Seen);
+  document.getElementById('gc1-prose-top').innerHTML = c.gc1.proseTop.map(p => `<p>${linkifyFirstOccurrence(p, gc1Seen)}</p>`).join('');
+  document.getElementById('gc1-prose-bottom').innerHTML = c.gc1.proseBottom.map(p => `<p>${linkifyFirstOccurrence(p, gc1Seen)}</p>`).join('');
+  document.getElementById('gc1-cards').innerHTML = c.gc1.cards.map(cd => `
+    <div class="studio-card rounded-2xl p-4 space-y-1.5">
+      <span class="inline-block rounded-full bg-gold-soft px-2.5 py-0.5 text-[10px] font-bold text-gold">${cd.tag}</span>
+      <h3 class="text-sm font-extrabold text-ink">${cd.title}</h3>
+      <p class="text-xs leading-relaxed text-ink-soft">${cd.desc}</p>
+    </div>`).join('');
+  document.getElementById('gc1-takeaway').innerHTML = linkifyFirstOccurrence(c.gc1.takeaway, gc1Seen);
+
+  // Chapter 2 with first-occurrence glossary linkification
+  const gc2Seen = new Set();
+  document.getElementById('gc2-kicker').textContent = c.gc2.kicker;
+  document.getElementById('gc2-title').textContent = c.gc2.title;
+  document.getElementById('gc2-intro').innerHTML = linkifyFirstOccurrence(c.gc2.intro, gc2Seen);
+  document.getElementById('gc2-prose').innerHTML = c.gc2.prose.map(p => `<p>${linkifyFirstOccurrence(p, gc2Seen)}</p>`).join('');
+  document.getElementById('gc2-cards').innerHTML = c.gc2.cards.map(cd => `
+    <div class="studio-card rounded-2xl p-4 space-y-1.5">
+      <span class="inline-block rounded-full bg-gold-soft px-2.5 py-0.5 text-[10px] font-bold text-gold">${cd.tag}</span>
+      <h3 class="text-sm font-extrabold text-ink">${cd.title}</h3>
+      <p class="text-xs leading-relaxed text-ink-soft">${cd.desc}</p>
+    </div>`).join('');
+  document.getElementById('gc2-takeaway').innerHTML = linkifyFirstOccurrence(c.gc2.takeaway, gc2Seen);
+
+  resetLedgerSchema();
+  setTxStep(txStepIdx);
+  setWalletKeyView(walletKeyMode);
+  updateWalletGasSim(walletSimAmt);
+  renderMiniQuiz('c1');
+  renderMiniQuiz('c2');
+  renderRecapQuiz();
+  updateProgressUI();
+
+  renderMarkets();
+  renderNews();
+  renderGlossary();
+  renderWorkshop1Prose();
+  renderSim1Nodes();
+  setFamTab('fiat');
+  updateRwaSim(500);
+  runDepegSim('mica');
+  renderW1Quiz();
+  renderTicker();
+
+  // Refresh subnav
+  const topNav = document.getElementById('top-nav');
+  if (topNav) {
+    const links = CURRENT_VIEW === 'workshop1' ? c.w1Nav : c.guideNav;
+    topNav.innerHTML = links.map(l => `<a href="#${l.id}" class="shrink-0 rounded-full px-3 py-1 text-xs font-semibold text-ink-soft hover:bg-surface-2 hover:text-ink transition">${l.label}</a>`).join('');
+  }
+}
+
+// Boot
+loadProgress();
+applyOfficialLogo();
+renderAll();
+switchView('guide');
+fetchLiveMarkets(false);
+setInterval(() => fetchLiveMarkets(false), 60000);
+</script>
+</body>
+</html>
